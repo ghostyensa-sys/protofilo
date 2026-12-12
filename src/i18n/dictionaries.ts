@@ -46,6 +46,13 @@ export type Dictionary = {
     problem: string;
     outcome: string;
     seeSystem: string;
+    examples: string;
+    packageLabel: string;
+    processLabel: string;
+    platformsLabel: string;
+    dashboardMock: string;
+    sheetsHint: string;
+    afterSalesLabel: string;
   };
   work: {
     eyebrow: string;
@@ -149,8 +156,8 @@ const ar: Dictionary = {
   },
   services: {
     eyebrow: "الخدمات",
-    title: "أنظمة تُبنى حول طريقة عملكم الحالية.",
-    lead: "إذا كان العمل يتم عبر واتساب أو جداول Google أو Excel، نبدأ من هناك. الهدف نظام أوضح وأسرع، لا تغيير غير ضروري.",
+    title: "خدمات تجربة العملاء والأنظمة العملية.",
+    lead: "من تصميم سير العمل إلى الأتمتة واللوحات والأنظمة فوق جداولكم الحالية — نبدأ من طريقة عملكم، لا من أدوات جديدة بلا حاجة.",
     cta: "خلّنا نتكلم عن سير عملك",
     modelEyebrow: "طريقة التعاون",
     modelTitle: "تنفيذ مرة واحدة، وتشغيل شهري.",
@@ -158,6 +165,13 @@ const ar: Dictionary = {
     problem: "المشكلة",
     outcome: "النتيجة",
     seeSystem: "شاهد النظام",
+    examples: "أمثلة",
+    packageLabel: "حزمة متكاملة",
+    processLabel: "مراحل الحزمة من الألف إلى الياء",
+    platformsLabel: "المنصات",
+    dashboardMock: "معاينة اللوحة",
+    sheetsHint: "فوق الجداول التي تستخدمونها الآن",
+    afterSalesLabel: "ما بعد البيع",
   },
   work: {
     eyebrow: "الأنظمة",
@@ -263,8 +277,8 @@ const en: Dictionary = {
   },
   services: {
     eyebrow: "Services",
-    title: "Systems built around the workflow you already have.",
-    lead: "If the work lives in WhatsApp, Google Sheets, or Excel, we start there. The goal is a clearer system, not an unnecessary migration.",
+    title: "Customer experience and practical systems.",
+    lead: "From CX process design to automation, platform dashboards, and mini-systems on your existing sheets — we start from how your team already works.",
     cta: "Talk about your workflow",
     modelEyebrow: "How engagement works",
     modelTitle: "One-time build. Monthly operation.",
@@ -272,6 +286,13 @@ const en: Dictionary = {
     problem: "The problem",
     outcome: "The result",
     seeSystem: "See the system",
+    examples: "Examples",
+    packageLabel: "Full package",
+    processLabel: "A-to-Z package stages",
+    platformsLabel: "Platforms",
+    dashboardMock: "Dashboard preview",
+    sheetsHint: "On the sheets you already use",
+    afterSalesLabel: "After-sales",
   },
   work: {
     eyebrow: "Systems",

@@ -2,11 +2,25 @@ import type { Locale } from "@/i18n/config";
 
 export type LocalizedString = Record<Locale, string>;
 
+/**
+ * Landing-page services. Fill `description` and `examples` with client-approved
+ * copy later — keep placeholders short and avoid invented metrics or client names.
+ */
 export type Service = {
-  id: string;
+  id:
+    | "cx-workflow"
+    | "ai-automation"
+    | "cx-dashboards"
+    | "sheet-systems"
+    | "cx-consultation";
   title: LocalizedString;
-  problem: LocalizedString;
-  outcome: LocalizedString;
+  /** Short credible summary; replace with the full brief when ready. */
+  description: LocalizedString;
+  /**
+   * Concrete example bullets or sample deliverables.
+   * Leave empty arrays until real examples are supplied.
+   */
+  examples: LocalizedString[];
   relatedSlug?: string;
 };
 
@@ -17,99 +31,135 @@ export type EngagementStep = {
 
 export const services: Service[] = [
   {
-    id: "internal-ops",
+    id: "cx-workflow",
     title: {
-      en: "Internal operations setup",
-      ar: "تنظيم العمل الداخلي",
+      en: "Customer Experience Workflow and Process (Package A to Z)",
+      ar: "سير عمل وتجربة العملاء من الألف إلى الياء",
     },
-    problem: {
-      en: "Requests, updates, and decisions get lost in WhatsApp chats.",
-      ar: "الطلبات والتحديثات والقرارات تضيع داخل محادثات واتساب.",
+    description: {
+      en: "End-to-end CX process design: map the journey, define handoffs, and package the operating rhythm your team can run every day.",
+      ar: "تصميم كامل لتجربة العملاء: رسم الرحلة، وتحديد نقاط التسليم، وبناء إيقاع تشغيلي يستطيع الفريق الالتزام به يوميًا.",
     },
-    outcome: {
-      en: "A structured workspace with channels, roles, a clear request path, and rules the team can follow.",
-      ar: "مساحة عمل منظمة: قنوات، وأدوار، ومسار واضح للطلبات، وقواعد يستطيع الفريق الالتزام بها.",
-    },
-    relatedSlug: "cross-org-requests",
+    examples: [
+      {
+        en: "Journey and process map (discover → resolve → follow-up)",
+        ar: "خريطة الرحلة والعملية (اكتشاف ← حل ← متابعة)",
+      },
+      {
+        en: "Roles, SLAs, and escalation paths",
+        ar: "الأدوار واتفاقيات الخدمة ومسارات التصعيد",
+      },
+      {
+        en: "Playbooks and request intake rules",
+        ar: "أدلة العمل وقواعد استقبال الطلبات",
+      },
+    ],
   },
   {
-    id: "dashboards",
+    id: "ai-automation",
     title: {
-      en: "Operational dashboards",
-      ar: "لوحات التشغيل",
+      en: "AI Workflow & Automation",
+      ar: "أتمتة وسير عمل بالذكاء الاصطناعي",
     },
-    problem: {
-      en: "Management cannot see the queue, the workload, or what needs a decision today.",
-      ar: "الإدارة لا ترى الطابور، ولا حجم العمل، ولا ما يحتاج قرارًا اليوم.",
+    description: {
+      en: "Practical AI workflows that draft, route, summarize, and follow up — so agents spend time on judgment, not busywork.",
+      ar: "سير عمل بالذكاء الاصطناعي يصيغ، ويوجّه، ويلخّص، ويتابع — حتى يركز الفريق على القرار لا على العمل المتكرر.",
     },
-    outcome: {
-      en: "A live view of KPIs, queues, and reports so the day can be run from one screen.",
-      ar: "عرض مباشر للمؤشرات والطوابير والتقارير، حتى يُدار اليوم من شاشة واحدة.",
+    examples: [
+      {
+        en: "Ticket triage and draft replies",
+        ar: "فرز التذاكر وصياغة الردود",
+      },
+      {
+        en: "Handoff summaries between teams",
+        ar: "ملخصات التسليم بين الفرق",
+      },
+      {
+        en: "Follow-up reminders from open loops",
+        ar: "تذكيرات المتابعة من المهام المفتوحة",
+      },
+    ],
+  },
+  {
+    id: "cx-dashboards",
+    title: {
+      en: "Zendesk, HubSpot, Intercom Dashboards for Customer Experience",
+      ar: "لوحات تجربة العملاء على Zendesk وHubSpot وIntercom",
     },
+    description: {
+      en: "CX dashboards on the platforms you already use — queues, SLAs, and trends leadership can run the day from.",
+      ar: "لوحات تجربة عملاء على المنصات التي تستخدمونها أصلًا — طوابير واتفاقيات خدمة واتجاهات تُدار منها اليوم.",
+    },
+    examples: [
+      {
+        en: "Queue health and SLA views",
+        ar: "عرض صحة الطابور واتفاقيات الخدمة",
+      },
+      {
+        en: "CSAT / volume trend boards",
+        ar: "لوحات رضا العملاء وحجم العمل",
+      },
+      {
+        en: "Team workload snapshots",
+        ar: "لقطات لحجم عمل الفريق",
+      },
+    ],
     relatedSlug: "support-dashboard",
   },
   {
-    id: "sheets",
+    id: "sheet-systems",
     title: {
-      en: "Google Sheets and Excel systems",
-      ar: "أنظمة جداول Google وExcel",
+      en: "Mini Systems Built on your Current Excel Sheet or Google Sheets",
+      ar: "أنظمة مصغرة فوق جداول Excel أو Google Sheets الحالية",
     },
-    problem: {
-      en: "The real workflow already lives in spreadsheets, and replacing them would slow the team down.",
-      ar: "سير العمل الحقيقي موجود أصلًا في الجداول، واستبداله سيبطئ الفريق.",
+    description: {
+      en: "Turn the spreadsheet that already runs the work into a controlled mini-system: validation, portals, automation, and reporting — without a forced migration.",
+      ar: "حوّل الجدول الذي يشغّل العمل أصلًا إلى نظام مصغر مضبوط: تحقق من البيانات، وبوابات، وأتمتة، وتقارير — دون ترحيل قسري.",
     },
-    outcome: {
-      en: "Validation, automation, portals, and reporting built on the sheets you already use.",
-      ar: "تحقق من البيانات، وأتمتة، وبوابات، وتقارير تُبنى فوق الجداول التي تستخدمونها الآن.",
-    },
+    examples: [
+      {
+        en: "Validated intake forms into Sheets",
+        ar: "نماذج إدخال محكومة إلى الجداول",
+      },
+      {
+        en: "Status portals for requesters",
+        ar: "بوابات حالة لمقدّمي الطلبات",
+      },
+      {
+        en: "Automated reminders and rollups",
+        ar: "تذكيرات وتجميعات آلية",
+      },
+    ],
     relatedSlug: "jisr-payslips",
   },
   {
-    id: "workforce",
+    id: "cx-consultation",
     title: {
-      en: "Attendance and workforce",
-      ar: "الحضور والقوى العاملة",
+      en: "Customer Experience Consultation",
+      ar: "استشارات تجربة العملاء",
     },
-    problem: {
-      en: "Shifts, availability, and exceptions are tracked in messages instead of one record.",
-      ar: "الشفتات والتوفر والاستثناءات تُتابع في الرسائل بدل سجل واحد.",
+    description: {
+      en: "After-sales CX advisory across Activation, CSM, Support, and Adoption — clarify ownership, rituals, and what “good” looks like for each stage.",
+      ar: "استشارات ما بعد البيع لتجربة العملاء عبر التفعيل وإدارة نجاح العملاء والدعم والتبنّي — لتوضيح الملكية والإيقاع ومعنى الأداء الجيد في كل مرحلة.",
     },
-    outcome: {
-      en: "Attendance, availability, workload, exceptions, and workforce reports in one system.",
-      ar: "الحضور، والتوفر، وحجم العمل، والاستثناءات، وتقارير الفريق في نظام واحد.",
-    },
-    relatedSlug: "support-dashboard",
-  },
-  {
-    id: "payroll",
-    title: {
-      en: "Payroll and payslips",
-      ar: "الرواتب والقسائم",
-    },
-    problem: {
-      en: "Salaries go out, but employees still ask Finance what was deducted and why.",
-      ar: "الراتب يُحوَّل، والموظف ما زال يسأل المالية عن كل استقطاع وسببه.",
-    },
-    outcome: {
-      en: "A controlled payroll flow with itemized payslips, delivery history, and employee self-service.",
-      ar: "مسار رواتب مضبوط: قسيمة تفصيلية، وسجل إرسال، وخدمة ذاتية للموظف.",
-    },
-    relatedSlug: "jisr-payslips",
-  },
-  {
-    id: "hr",
-    title: {
-      en: "Mini HR systems",
-      ar: "أنظمة موارد بشرية مصغرة",
-    },
-    problem: {
-      en: "Employee records, requests, and approvals live in files and side conversations.",
-      ar: "ملفات الموظفين والطلبات والموافقات موزعة بين الملفات والمحادثات الجانبية.",
-    },
-    outcome: {
-      en: "Records, requests, documents, and approvals sized for a startup, not a large enterprise suite.",
-      ar: "سجلات وطلبات ومستندات وموافقات بمقاس الشركة الناشئة، لا بمنظومة مؤسسات ضخمة.",
-    },
+    examples: [
+      {
+        en: "Activation: first-value path and checkpoints",
+        ar: "التفعيل: مسار القيمة الأولى ونقاط المتابعة",
+      },
+      {
+        en: "CSM: account rhythms and health signals",
+        ar: "نجاح العملاء: إيقاع الحسابات وإشارات الصحة",
+      },
+      {
+        en: "Support: intake, ownership, and escalation",
+        ar: "الدعم: الاستقبال والملكية والتصعيد",
+      },
+      {
+        en: "Adoption: usage loops and enablement",
+        ar: "التبنّي: حلقات الاستخدام والتمكين",
+      },
+    ],
   },
 ];
 
