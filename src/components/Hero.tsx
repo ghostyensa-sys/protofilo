@@ -1,88 +1,106 @@
 "use client";
 
-import { Reveal } from "@/components/motion/Reveal";
+import { HeroCanvas } from "@/components/HeroCanvas";
+import {
+  HeroItem,
+  HeroSequence,
+  easeOutExpo,
+} from "@/components/motion/Reveal";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { Locale } from "@/i18n/config";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 
-export type HeroSystem = {
-  slug: string;
-  title: string;
-  hook: string;
-};
+export function Hero({ dictionary }: { dictionary: Dictionary }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const meshY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const glowY = useTransform(scrollYProgress, [0, 1], [0, 32]);
 
-export function Hero({
-  locale,
-  dictionary,
-  systems,
-}: {
-  locale: Locale;
-  dictionary: Dictionary;
-  systems: HeroSystem[];
-}) {
   return (
-    <section className="relative overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative min-h-[min(100svh,56rem)] overflow-hidden"
+    >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[var(--paper)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_100%_0%,var(--hero-glow),transparent_60%)]" />
+        <motion.div
+          className="hero-mesh absolute inset-0 opacity-90"
+          style={reduce ? undefined : { y: meshY }}
+        />
+        <motion.div
+          className="hero-drift absolute -inset-[20%] opacity-80"
+          style={reduce ? undefined : { y: glowY }}
+          animate={
+            reduce
+              ? undefined
+              : {
+                  backgroundPosition: ["0% 40%", "100% 60%", "0% 40%"],
+                }
+          }
+          transition={
+            reduce
+              ? undefined
+              : { duration: 22, repeat: Infinity, ease: "linear" }
+          }
+        />
       </div>
 
-      <div className="frame grid items-end gap-12 pt-28 pb-14 sm:pt-32 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:gap-16 lg:pt-36 lg:pb-20">
+      <HeroSequence className="frame grid items-center gap-10 pt-28 pb-16 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,1.05fr)] lg:gap-14 lg:pt-36 lg:pb-24">
         <div className="max-w-xl">
-          <Reveal>
-            <p className="eyebrow mb-4 text-sm text-[var(--muted)]">
+          <HeroItem delay={0.04}>
+            <p className="eyebrow mb-5 text-sm text-[var(--muted)]">
               {dictionary.hero.eyebrow}
             </p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <p className="font-display text-lg text-[var(--accent-deep)]">
+          </HeroItem>
+
+          <HeroItem delay={0.1} y={28}>
+            <p className="font-display display-tight text-[clamp(2.6rem,7vw,4.75rem)] leading-[0.98] text-[var(--accent-deep)]">
               {dictionary.hero.name}
             </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h1 className="font-display display-tight mt-3 text-[clamp(2.4rem,5.4vw,4.25rem)] leading-[1.05] text-[var(--ink)]">
+          </HeroItem>
+
+          <HeroItem delay={0.2}>
+            <h1 className="font-display display-tight mt-5 text-[clamp(1.45rem,3.2vw,2.15rem)] leading-[1.2] text-[var(--ink)]">
               {dictionary.hero.headline}
             </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-5 text-base leading-relaxed text-[var(--ink-soft)] sm:text-lg">
+          </HeroItem>
+
+          <HeroItem delay={0.28}>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--ink-soft)] sm:text-lg">
               {dictionary.hero.lead}
             </p>
-          </Reveal>
-          <Reveal delay={0.22}>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#services" className="btn btn-primary">
+          </HeroItem>
+
+          <HeroItem delay={0.36}>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <motion.a
+                href="#services"
+                className="btn btn-primary"
+                whileHover={reduce ? undefined : { y: -2 }}
+                whileTap={reduce ? undefined : { scale: 0.98 }}
+                transition={{ duration: 0.2, ease: easeOutExpo }}
+              >
                 {dictionary.hero.ctaServices}
-              </a>
-              <a href="#work" className="btn btn-secondary">
+              </motion.a>
+              <motion.a
+                href="#work"
+                className="btn btn-secondary"
+                whileHover={reduce ? undefined : { y: -2 }}
+                whileTap={reduce ? undefined : { scale: 0.98 }}
+                transition={{ duration: 0.2, ease: easeOutExpo }}
+              >
                 {dictionary.hero.ctaWork}
-              </a>
+              </motion.a>
             </div>
-          </Reveal>
+          </HeroItem>
         </div>
 
-        <Reveal delay={0.12}>
-          <ol className="grid gap-3">
-            {systems.map((system, index) => (
-              <li key={system.slug}>
-                <a
-                  href={`/${locale}/work/${system.slug}`}
-                  className="group block rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)]/80 p-4 backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/60"
-                >
-                  <span className="text-xs text-[var(--muted)]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="mt-1 block font-medium text-[var(--ink)] transition group-hover:text-[var(--accent-deep)]">
-                    {system.title}
-                  </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-[var(--ink-soft)]">
-                    {system.hook}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
-      </div>
+        <HeroCanvas />
+      </HeroSequence>
     </section>
   );
 }

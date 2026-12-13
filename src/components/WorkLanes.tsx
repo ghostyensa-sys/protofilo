@@ -10,25 +10,32 @@ function ProjectCard({
   project,
   locale,
   dictionary,
+  index,
 }: {
   project: LocalizedProject;
   locale: Locale;
   dictionary: Dictionary;
+  index: number;
 }) {
   return (
-    <StaggerItem className="h-full">
+    <StaggerItem className="h-full" y={24}>
       <Link
         href={`/${locale}/work/${project.slug}`}
-        className="group flex h-full flex-col rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] p-6 transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/60"
+        className="group flex h-full flex-col rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/60"
       >
-        <p className="text-xs text-[var(--muted)]">{project.metrics.platform}</p>
-        <h3 className="font-display display-tight mt-3 text-2xl text-[var(--ink)] transition group-hover:text-[var(--accent-deep)]">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs text-[var(--muted)]">{project.metrics.platform}</p>
+          <span className="text-xs tabular-nums text-[var(--muted)]">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
+        <h3 className="font-display display-tight mt-4 text-2xl text-[var(--ink)] transition duration-200 group-hover:text-[var(--accent-deep)]">
           {project.title}
         </h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--ink-soft)]">
           {project.hook}
         </p>
-        <span className="mt-6 text-sm font-medium text-[var(--accent-deep)]">
+        <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-deep)] transition group-hover:gap-3">
           {dictionary.work.openStory} {locale === "ar" ? "←" : "→"}
         </span>
       </Link>
@@ -48,7 +55,7 @@ export function WorkLanes({
   return (
     <section id="work" className="scroll-mt-24 py-16 sm:py-20">
       <div className="frame">
-        <Reveal className="mb-8 max-w-2xl">
+        <Reveal className="mb-10 max-w-2xl">
           <p className="eyebrow mb-3 text-xs text-[var(--muted)]">
             {dictionary.work.eyebrow}
           </p>
@@ -58,13 +65,14 @@ export function WorkLanes({
           <p className="mt-3 text-lg text-[var(--ink-soft)]">{dictionary.work.lead}</p>
         </Reveal>
 
-        <Stagger className="grid gap-4 lg:grid-cols-3">
-          {projects.map((project) => (
+        <Stagger className="grid gap-4 lg:grid-cols-3" stagger={0.12} delay={0.05}>
+          {projects.map((project, index) => (
             <ProjectCard
               key={project.slug}
               project={project}
               locale={locale}
               dictionary={dictionary}
+              index={index}
             />
           ))}
         </Stagger>

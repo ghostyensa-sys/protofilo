@@ -24,11 +24,15 @@ export function About({ dictionary }: { dictionary: Dictionary }) {
             {dictionary.about.lead}
           </p>
         </Reveal>
-        <Stagger className="border-t border-[var(--ink)]/12 lg:border-s lg:border-t-0 lg:ps-10">
+        <Stagger
+          className="border-t border-[var(--ink)]/12 lg:border-s lg:border-t-0 lg:ps-10"
+          stagger={0.14}
+          delay={0.06}
+        >
           <ol>
             {points.map((point, index) => (
               <li key={point}>
-                <StaggerItem>
+                <StaggerItem y={20}>
                   <div className="grid grid-cols-[2rem_1fr] gap-3 border-b border-[var(--ink)]/12 py-5">
                     <span className="pt-1 text-xs text-[var(--muted)]">
                       {String(index + 1).padStart(2, "0")}

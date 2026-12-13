@@ -150,13 +150,17 @@ function ServiceShell({
   children: ReactNode;
   className?: string;
 }) {
+  const reduce = useReducedMotion();
+
   return (
-    <Reveal>
-      <article
-        className={`overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] ${className}`}
+    <Reveal y={24}>
+      <motion.article
+        className={`overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] transition-[border-color] duration-300 ${className}`}
+        whileHover={reduce ? undefined : { y: -4 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
-      </article>
+      </motion.article>
     </Reveal>
   );
 }
@@ -291,8 +295,15 @@ function WorkflowService({
           <li key={stage} className="relative">
             <motion.div
               className="rounded-xl border border-[var(--ink)]/10 bg-[var(--paper-2)] px-4 py-5 text-center"
-              whileHover={reduce ? undefined : { y: -3 }}
-              transition={{ duration: 0.2 }}
+              initial={reduce ? false : { opacity: 0, y: 14 }}
+              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              whileHover={reduce ? undefined : { y: -4 }}
+              transition={{
+                duration: 0.45,
+                delay: i * 0.07,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <span className="block font-display text-2xl text-[var(--accent-deep)]">
                 {locale === "ar"
@@ -371,18 +382,22 @@ function AutomationService({
             <motion.div
               key={node}
               className="flex items-center gap-3"
-              initial={reduce ? false : { opacity: 0.7, x: locale === "ar" ? -8 : 8 }}
+              initial={reduce ? false : { opacity: 0, x: locale === "ar" ? -12 : 12 }}
               whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ delay: i * 0.08, duration: 0.4 }}
+              transition={{
+                delay: i * 0.1,
+                duration: 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <span className="relative flex h-3 w-3 shrink-0">
-                <span
-                  className={`absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-40 ${
-                    reduce ? "" : "animate-ping"
-                  }`}
-                  style={reduce ? undefined : { animationDelay: `${i * 0.35}s` }}
-                />
+                {!reduce ? (
+                  <span
+                    className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-40"
+                    style={{ animationDelay: `${i * 0.35}s` }}
+                  />
+                ) : null}
                 <span className="relative inline-flex h-3 w-3 rounded-full bg-[var(--accent)]" />
               </span>
               <span className="flex-1 rounded-lg border border-[var(--accent)]/30 bg-[var(--paper)]/80 px-3 py-2 text-sm font-medium text-[var(--ink)] backdrop-blur-sm">
