@@ -21,11 +21,14 @@ export function AiTools({ dictionary }: { dictionary: Dictionary }) {
           </p>
         </Reveal>
 
-        <Stagger className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <Stagger
+          className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5"
+          stagger={0.07}
+        >
           {aiTools.map((tool) => (
             <StaggerItem key={tool.id}>
-              <article className="flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] px-4 py-6 text-center shadow-[0_1px_0_rgba(11,18,32,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/50">
-                <span className="text-[var(--ink)]">
+              <article className="group flex h-full flex-col items-center justify-center gap-3 border-b border-[var(--ink)]/10 px-3 py-5 text-center transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/50">
+                <span className="scale-95 text-[var(--ink)] transition duration-300 group-hover:scale-100 group-hover:text-[var(--accent-deep)]">
                   <AiLogo id={tool.id} />
                 </span>
                 <span className="text-sm font-medium text-[var(--ink)]">

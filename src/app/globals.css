@@ -213,10 +213,35 @@ html[lang="ar"] .tracking-wide {
     );
 }
 
+.hero-drift {
+  background-image:
+    radial-gradient(
+      ellipse 42% 36% at 18% 28%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 48% 40% at 82% 18%,
+      color-mix(in srgb, var(--accent-deep) 14%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 36% 30% at 62% 78%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 70%
+    );
+  background-size: 140% 140%;
+  background-repeat: no-repeat;
+}
+
+.hero-canvas {
+  isolation: isolate;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
   }
 
   to {
@@ -237,7 +262,8 @@ html[lang="ar"] .tracking-wide {
   }
 
   body,
-  .reveal {
+  .reveal,
+  .hero-drift {
     animation: none;
     transition: none;
   }
