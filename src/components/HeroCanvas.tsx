@@ -23,12 +23,22 @@ export function HeroCanvas({ labels }: { labels: VisualLabels }) {
   const reduce = useReducedMotion();
 
   return (
-    <HeroItem delay={0.28} y={36} className="relative h-full w-full">
-      <div className="hero-canvas relative h-full min-h-[22rem] w-full sm:min-h-[26rem] lg:min-h-[30rem]">
+    <HeroItem delay={0.22} y={40} className="relative h-full w-full">
+      <motion.div
+        className="hero-canvas relative h-full min-h-[22rem] w-full sm:min-h-[26rem] lg:min-h-[30rem]"
+        initial={reduce ? false : { opacity: 0.72, y: 28, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          delay: reduce ? 0 : 0.18,
+          duration: 0.9,
+          ease: easeOutExpo,
+        }}
+      >
         <div
           aria-hidden
           className="hero-art-glow pointer-events-none absolute -inset-[16%] -z-10"
         />
+        <div aria-hidden className="hero-visor-shimmer pointer-events-none absolute inset-x-[8%] top-[12%] z-20 h-px sm:inset-x-[10%]" />
 
         <div
           className="hero-ops relative flex h-full max-w-xl flex-col justify-center gap-0 pe-1 ps-0 pt-2 sm:max-w-none sm:pe-2 lg:ms-auto"
@@ -202,7 +212,7 @@ export function HeroCanvas({ labels }: { labels: VisualLabels }) {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </HeroItem>
   );
 }

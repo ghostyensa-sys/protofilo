@@ -149,7 +149,7 @@ export default async function WorkCasePage({ params }: PageProps) {
           </nav>
         </div>
       </article>
-      <SiteFooter dictionary={dictionary} />
+      <SiteFooter locale={locale} dictionary={dictionary} />
     </main>
   );
 }

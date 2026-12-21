@@ -97,7 +97,7 @@ export function Hero({
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_120%,rgba(5,7,11,0.85),transparent_55%)]" />
       </div>
 
-      {/* Layer 1 — monumental wordmark */}
+      {/* Layer 1 — monumental wordmark (brand from dictionary.hero.name → HERO_WORDMARK) */}
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-[12%] z-10 flex justify-center px-3 sm:top-[15%] lg:top-[13%]"
@@ -106,7 +106,7 @@ export function Hero({
         <HeroSequence>
           <HeroItem delay={0.05} y={30}>
             <p className="hero-wordmark font-display text-center opacity-95">
-              {dictionary.hero.wordmark}
+              {dictionary.hero.name}
             </p>
           </HeroItem>
         </HeroSequence>
@@ -131,6 +131,11 @@ export function Hero({
             className={`object-contain object-bottom drop-shadow-[0_20px_60px_rgba(0,0,0,0.55)] ${
               isRtl ? "" : "scale-x-[-1]"
             }`}
+          />
+          {/* Crimson visor shimmer across the portrait */}
+          <div
+            aria-hidden
+            className="hero-visor-shimmer pointer-events-none absolute start-[12%] end-[18%] top-[38%] z-10 sm:top-[36%]"
           />
         </HeroItem>
       </motion.div>

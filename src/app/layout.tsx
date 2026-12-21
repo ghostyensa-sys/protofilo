@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Cairo,
-  IBM_Plex_Sans_Arabic,
-  Inter,
-  Space_Grotesk,
-} from "next/font/google";
+import { Cairo, Inter, Space_Grotesk } from "next/font/google";
 import { ThemeBootScript } from "@/components/ThemeBootScript";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { getRequestLocale } from "@/lib/locale";
@@ -25,14 +20,15 @@ const body = Inter({
   preload: false,
 });
 
-const arabic = IBM_Plex_Sans_Arabic({
+/** Arabic body — Turbopack-safe Cairo config (arabic subset + variable defaults). */
+const arabic = Cairo({
   variable: "--font-arabic",
   subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: false,
 });
 
+/** Arabic display — god-mode uses Cairo for display-ar as well. */
 const arabicDisplay = Cairo({
   variable: "--font-display-ar",
   subsets: ["arabic"],
@@ -64,7 +60,7 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${fontVars} h-full`}
     >
-      <body className="min-h-full antialiased">
+      <body className="min-h-full overflow-x-clip antialiased">
         <ThemeBootScript />
         <ThemeProvider>{children}</ThemeProvider>
       </body>

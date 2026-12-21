@@ -24,6 +24,10 @@
   --cobalt-soft: color-mix(in srgb, var(--cobalt) 18%, transparent);
   --hero-glow-cobalt: rgba(29, 78, 216, 0.34);
   --hero-glow-crimson: rgba(255, 46, 99, 0.28);
+  --spot-cobalt: #1f4fd8;
+  --spot-crimson: #c4283a;
+  --spot-x: -9999px;
+  --spot-y: -9999px;
   --background: var(--paper);
   --foreground: var(--ink);
   --surface-border: color-mix(in srgb, var(--ink) 12%, transparent);
@@ -41,6 +45,8 @@
   --cobalt-soft: color-mix(in srgb, var(--cobalt) 22%, transparent);
   --hero-glow-cobalt: rgba(29, 78, 216, 0.4);
   --hero-glow-crimson: rgba(255, 46, 99, 0.32);
+  --spot-cobalt: #4d7cff;
+  --spot-crimson: #e64558;
   --background: var(--paper);
   --foreground: var(--ink);
   --surface-border: color-mix(in srgb, var(--ink) 14%, transparent);
@@ -71,6 +77,11 @@ html[lang="ar"] body {
   font-family: var(--font-arabic), system-ui, sans-serif;
   letter-spacing: 0 !important;
   line-height: 1.7;
+}
+
+html[lang="ar"],
+html[lang="ar"] * {
+  letter-spacing: 0;
 }
 
 .font-display {
@@ -337,14 +348,15 @@ html[dir="rtl"] .hero-stage-glow {
 }
 
 .hero-wordmark {
-  font-size: clamp(5.5rem, 15vw, 14rem);
+  font-size: clamp(3.25rem, 11vw, 10rem);
   font-weight: 500;
-  line-height: 0.86;
+  line-height: 0.9;
   color: #f8fafc;
   text-transform: uppercase;
   letter-spacing: -0.055em;
   user-select: none;
-  white-space: nowrap;
+  max-width: 100%;
+  text-wrap: balance;
 }
 
 html[lang="ar"] .hero-wordmark {
@@ -484,6 +496,115 @@ html[dir="rtl"] .marquee-track {
   background: linear-gradient(180deg, var(--crimson), var(--cobalt));
 }
 
+/* Ambient crimson visor streak across the hero visual */
+.hero-visor-shimmer {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--spot-crimson) 15%, transparent) 22%,
+    color-mix(in srgb, var(--spot-crimson) 85%, white) 48%,
+    color-mix(in srgb, var(--spot-cobalt) 65%, transparent) 64%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--spot-crimson) 55%, transparent),
+    0 0 48px color-mix(in srgb, var(--spot-cobalt) 28%, transparent);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visor-shimmer {
+    animation: visor-breathe 4.8s ease-in-out infinite;
+  }
+}
+
+@keyframes visor-breathe {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scaleX(0.92) translateX(-2%);
+    filter: blur(0.2px);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scaleX(1.04) translateX(2%);
+    filter: blur(0.6px);
+  }
+}
+
+/* Architectural micro-mesh revealed only inside the spotlight mask */
+.spot-mesh {
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--spot-cobalt) 55%, transparent) 0.55px,
+      transparent 0.7px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--spot-crimson) 40%, transparent) 0.45px,
+      transparent 0.65px
+    );
+  background-size:
+    14px 14px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+}
+
+/*
+  Specular border sheen on interactive cards — edges catch crimson→cobalt
+  as the spring-smoothed spotlight nears.
+*/
+.spot-card {
+  isolation: isolate;
+}
+
+/* Keep ::before anchored without overriding intentional `absolute` drawers */
+.spot-card:not(.absolute) {
+  position: relative;
+}
+
+.spot-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--spot-crimson) 75%, white) 0%,
+    color-mix(in srgb, var(--spot-cobalt) 55%, transparent) 38%,
+    transparent 68%
+  );
+  background-attachment: fixed;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .spot-card::before {
+    display: none;
+  }
+
+  .hero-visor-shimmer {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -501,6 +622,181 @@ html[dir="rtl"] .marquee-track {
   }
 }
 
+/* ——— Tools spotlight wall ——— */
+.tools-spotlight {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  isolation: isolate;
+}
+
+.tools-tile {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 5.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--paper-2) 78%, var(--ink) 4%);
+  color: var(--ink);
+  padding: 0.85rem 0.5rem;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    opacity 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.dark .tools-tile {
+  background: color-mix(in srgb, var(--paper-2) 88%, #000 12%);
+  border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.tools-spotlight--live .tools-tile--dim {
+  opacity: 0.4;
+}
+
+.tools-spotlight--static .tools-tile {
+  opacity: 1;
+}
+
+.tools-tile__mark {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  transition: color 0.25s ease, filter 0.25s ease;
+}
+
+.tools-tile__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-inline: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  opacity: 0.72;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+html[lang="ar"] .tools-tile__label {
+  letter-spacing: 0;
+}
+
+.tools-tile--active,
+.tools-tile:hover,
+.tools-tile:focus-visible {
+  z-index: 3;
+  transform: translateY(-3px) scale(1.04);
+  border-color: color-mix(in srgb, var(--spot-crimson) 45%, var(--spot-cobalt) 35%);
+  box-shadow:
+    0 10px 28px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--spot-cobalt) 28%, transparent);
+}
+
+.tools-tile--active .tools-tile__label,
+.tools-tile:hover .tools-tile__label,
+.tools-tile:focus-visible .tools-tile__label {
+  opacity: 1;
+  color: var(--ink);
+}
+
+.tools-cell--featured {
+  grid-column: span 2;
+}
+
+@media (min-width: 768px) {
+  .tools-cell--featured {
+    grid-column: span 2;
+  }
+}
+
+.tools-tile--featured {
+  min-height: 6.5rem;
+  border-color: color-mix(in srgb, var(--spot-cobalt) 28%, var(--spot-crimson) 18%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--spot-crimson) 18%, transparent),
+    0 0 28px color-mix(in srgb, var(--spot-cobalt) 16%, transparent),
+    0 0 48px color-mix(in srgb, var(--spot-crimson) 10%, transparent);
+}
+
+.tools-cell--featured .tools-tile {
+  height: 100%;
+  min-height: 6.5rem;
+}
+
+.tools-spotlight--live .tools-tile--featured.tools-tile--dim {
+  opacity: 0.55;
+}
+
+.tools-tile--lit {
+  pointer-events: none;
+  opacity: 1 !important;
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--spot-crimson) 55%, var(--spot-cobalt) 40%);
+  background: color-mix(in srgb, var(--paper) 92%, var(--spot-cobalt) 8%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--spot-crimson) 35%, transparent),
+    0 0 18px color-mix(in srgb, var(--spot-cobalt) 20%, transparent);
+}
+
+.tools-tile--lit .tools-tile__mark {
+  filter: contrast(1.15) brightness(1.08);
+}
+
+.tools-tile--lit .tools-tile__label {
+  opacity: 1;
+  color: var(--ink);
+}
+
+.tools-tile--lit.tools-tile--featured {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--spot-crimson) 45%, transparent),
+    0 0 32px color-mix(in srgb, var(--spot-cobalt) 28%, transparent),
+    0 0 56px color-mix(in srgb, var(--spot-crimson) 18%, transparent);
+}
+
+.tools-tile--dim::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    180px circle at var(--mouse-x) var(--mouse-y),
+    color-mix(in srgb, var(--spot-crimson) 80%, white) 0%,
+    color-mix(in srgb, var(--spot-cobalt) 55%, transparent) 42%,
+    transparent 70%
+  );
+  background-attachment: local;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.9;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tools-spotlight--live .tools-tile--dim {
+    opacity: 1;
+  }
+
+  .tools-tile--dim::before {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -508,6 +804,8 @@ html[dir="rtl"] .marquee-track {
 
   body,
   .reveal,
+  .hero-drift,
+  .tools-tile,
   .marquee-track,
   .contact-sheen::after {
     animation: none !important;

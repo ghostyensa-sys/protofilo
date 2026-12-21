@@ -158,7 +158,7 @@ function ServiceShell({
     <Reveal y={24}>
       <SpotlightCard
         as="article"
-        className={`overflow-hidden border border-[var(--surface-border)] bg-[var(--paper)] transition-[border-color,transform] duration-300 hover:border-[var(--crimson)]/45 ${className}`}
+        className={`spot-card overflow-hidden border border-[var(--surface-border)] bg-[var(--paper)] transition-[border-color,transform] duration-300 hover:border-[var(--crimson)]/45 ${className}`}
       >
         <motion.div
           whileHover={reduce ? undefined : { y: -3 }}

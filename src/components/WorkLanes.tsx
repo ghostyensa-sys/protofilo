@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import { CountUp } from "@/components/CountUp";
+import { CaseDrawer } from "@/components/CaseDrawer";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import type { LocalizedProject } from "@/content/projects";
@@ -14,12 +15,14 @@ function ProjectCard({
   dictionary,
   index,
   featured,
+  onOpen,
 }: {
   project: LocalizedProject;
   locale: Locale;
   dictionary: Dictionary;
   index: number;
   featured?: boolean;
+  onOpen: () => void;
 }) {
   const badge =
     project.level === "pro"
@@ -33,9 +36,10 @@ function ProjectCard({
         featured ? "lg:min-h-[22rem]" : ""
       }`}
     >
-      <Link
-        href={`/${locale}/work/${project.slug}`}
-        className={`flex h-full flex-col p-6 sm:p-7 ${featured ? "lg:p-9" : ""}`}
+      <button
+        type="button"
+        onClick={onOpen}
+        className={`flex h-full w-full flex-col p-6 text-start sm:p-7 ${featured ? "lg:p-9" : ""}`}
       >
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center border border-[var(--crimson)]/40 px-2 py-0.5 text-[0.65rem] font-medium text-[var(--accent-deep)]">
@@ -86,7 +90,7 @@ function ProjectCard({
         <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-deep)] transition group-hover:gap-3">
           {dictionary.work.openStory} {locale === "ar" ? "←" : "→"}
         </span>
-      </Link>
+      </button>
     </SpotlightCard>
   );
 }
@@ -100,6 +104,8 @@ export function WorkLanes({
   dictionary: Dictionary;
   projects: LocalizedProject[];
 }) {
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const active = projects.find((project) => project.slug === activeSlug) ?? null;
   const [featured, ...rest] = projects;
 
   return (
@@ -128,6 +134,7 @@ export function WorkLanes({
                 dictionary={dictionary}
                 index={0}
                 featured
+                onOpen={() => setActiveSlug(featured.slug)}
               />
             </StaggerItem>
           ) : null}
@@ -139,11 +146,20 @@ export function WorkLanes({
                 locale={locale}
                 dictionary={dictionary}
                 index={index + 1}
+                onOpen={() => setActiveSlug(project.slug)}
               />
             ))}
           </StaggerItem>
         </Stagger>
       </div>
+
+      <CaseDrawer
+        project={active}
+        locale={locale}
+        dictionary={dictionary}
+        open={activeSlug !== null}
+        onClose={() => setActiveSlug(null)}
+      />
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { HERO_WORDMARK } from "@/content/brand";
 import type { Locale } from "./config";
 
 export type Dictionary = {
@@ -95,6 +96,12 @@ export type Dictionary = {
     title: string;
     lead: string;
     openStory: string;
+    openFullStory: string;
+    closeDrawer: string;
+    drawerBottleneck: string;
+    drawerApproach: string;
+    drawerStack: string;
+    drawerOutcome: string;
     loc: string;
     badgePro: string;
     badgePersonal: string;
@@ -117,6 +124,36 @@ export type Dictionary = {
     copy: string;
     copied: string;
     copyright: string;
+    scope: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      scopeLegend: string;
+      timelineLegend: string;
+      scopesShort: {
+        automation: string;
+        opsTool: string;
+        fullSystem: string;
+      };
+      scopes: {
+        automation: string;
+        opsTool: string;
+        fullSystem: string;
+      };
+      timelines: {
+        asap: string;
+        month: string;
+        flexible: string;
+      };
+      timelineLine: string;
+      briefIntro: string;
+      briefOutro: string;
+      briefLabel: string;
+      copyBrief: string;
+      copied: string;
+      sendBrief: string;
+      mailSubject: string;
+    };
   };
   caseStudy: {
     allWork: string;
@@ -161,7 +198,7 @@ export type Dictionary = {
 
 const ar: Dictionary = {
   meta: {
-    title: "علي العيدروس",
+    title: HERO_WORDMARK.ar,
     description:
       "علي العيدروس يبني أنظمة عملية للشركات الناشئة: لوحات تشغيل، أتمتة الجداول، الحضور، الرواتب، والموارد البشرية، حول طريقة العمل الحالية.",
   },
@@ -178,10 +215,10 @@ const ar: Dictionary = {
   },
   hero: {
     eyebrow: "شريك مستقل لبناء أنظمة الشركات الناشئة",
-    name: "علي العيدروس",
-    wordmark: "علي",
+    name: HERO_WORDMARK.ar,
+    wordmark: HERO_WORDMARK.ar,
     subline: ["أنظمة تُبنى", "لتعمل بصمت."],
-    lead: "أساعد الشركات الناشئة على النمو عبر أنظمة عملية تزيل اختناقات التشغيل والعمل المتكرر.",
+    lead: "أساعد الشركات الناشئة على النمو عبر أنظمة عملية تزيل اختناقات التشغيل والعمل المتكرر، حتى يتفرغ الفريق لما يصنع الفرق فعلًا.",
     ctaServices: "استعرض الخدمات",
     ctaWork: "شاهد الأنظمة",
     scroll: "مرّر",
@@ -229,9 +266,9 @@ const ar: Dictionary = {
     point3: "ما يُبنى هو شيء يشغّله الفريق كل يوم، لا تقرير يصف المشكلة.",
   },
   aiTools: {
-    eyebrow: "أدوات الذكاء الاصطناعي",
-    title: "أصمّم وأبني بمساعدة أدوات الذكاء الاصطناعي.",
-    lead: "Claude وCodex وCursor وGrok وGemini جزء من طريقة عملي اليومية لتسريع التصميم والتنفيذ.",
+    eyebrow: "الأدوات",
+    title: "ترسانة التشغيل التي أبني بها.",
+    lead: "من Grok Bot ووكلاء الذكاء إلى Apps Script والمنصات — شبكة أدوات أحرّكها يوميًا لتصميم الأنظمة وتشغيلها.",
   },
   services: {
     eyebrow: "الخدمات",
@@ -280,7 +317,13 @@ const ar: Dictionary = {
     eyebrow: "الأنظمة",
     title: "لمحة عن أنظمة مختارة.",
     lead: "ثلاثة أنظمة حقيقية صُممت حول التشغيل القائم. افتح أي قصة لترى المشكلة، وما بُني، والنتيجة.",
-    openStory: "افتح القصة",
+    openStory: "افتح الملخص",
+    openFullStory: "افتح القصة كاملة",
+    closeDrawer: "إغلاق الملخص",
+    drawerBottleneck: "اختناق التشغيل",
+    drawerApproach: "نهج النظام",
+    drawerStack: "التقنيات",
+    drawerOutcome: "النتيجة المقاسة",
     loc: "سطر",
     badgePro: "احترافي",
     badgePersonal: "شخصي",
@@ -303,6 +346,39 @@ const ar: Dictionary = {
     copy: "نسخ البريد",
     copied: "تم النسخ",
     copyright: "المصدر يبقى خاصًا.",
+    scope: {
+      eyebrow: "نطاق سريع",
+      title: "اختر ما تحتاجه الآن.",
+      lead: "حدّد النوع والجدول الزمني، وانسخ ملخصًا جاهزًا أو أرسله مباشرة.",
+      scopeLegend: "نوع المشروع",
+      timelineLegend: "الجدول الزمني (اختياري)",
+      scopesShort: {
+        automation: "أتمتة",
+        opsTool: "أداة تشغيل داخلية",
+        fullSystem: "نظام مخصص كامل",
+      },
+      scopes: {
+        automation:
+          "أحتاج أتمتة لمهام متكررة حول الأدوات الحالية (جداول، بريد، تذاكر).",
+        opsTool:
+          "أحتاج أداة تشغيل داخلية للفريق: لوحة، حضور، أو مسار طلبات واضح الملكية.",
+        fullSystem:
+          "أحتاج نظامًا مخصصًا كاملًا يربط التشغيل من الاستقبال حتى المتابعة.",
+      },
+      timelines: {
+        asap: "في أقرب وقت",
+        month: "خلال شهر",
+        flexible: "مرن",
+      },
+      timelineLine: "الإطار الزمني المفضّل: {timeline}.",
+      briefIntro: "مرحبًا علي، أود مناقشة مشروع أنظمة تشغيل:",
+      briefOutro: "يمكنني مشاركة سير العمل الحالي أو الجداول عند الرد.",
+      briefLabel: "الملخص الجاهز",
+      copyBrief: "انسخ الملخص",
+      copied: "تم النسخ",
+      sendBrief: "أرسل الملخص",
+      mailSubject: "ملخص مشروع أنظمة تشغيل",
+    },
   },
   caseStudy: {
     allWork: "كل الأعمال",
@@ -347,7 +423,7 @@ const ar: Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    title: "Ali Al Aidarous",
+    title: HERO_WORDMARK.en,
     description:
       "Ali Al Aidarous builds practical systems for startups: dashboards, spreadsheet automation, attendance, payroll, and HR workflows around the tools you already use.",
   },
@@ -364,10 +440,10 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: "Independent systems partner for startups",
-    name: "Ali Al Aidarous",
-    wordmark: "GHOST",
+    name: HERO_WORDMARK.en,
+    wordmark: HERO_WORDMARK.en,
     subline: ["Systems built", "to outlast noise."],
-    lead: "I help startups scale with practical systems that remove operational bottlenecks and repetitive work.",
+    lead: "I help startups scale by building practical systems that remove operational bottlenecks and repetitive work — so your team can focus on what matters most.",
     ctaServices: "View services",
     ctaWork: "See the systems",
     scroll: "Scroll",
@@ -417,9 +493,9 @@ const en: Dictionary = {
       "What gets built is a system the team runs every day, not a report about the problem.",
   },
   aiTools: {
-    eyebrow: "AI tools",
-    title: "I design and ship with AI tools in the loop.",
-    lead: "Claude, Codex, Cursor, Grok, and Gemini are part of how I move faster from idea to working system.",
+    eyebrow: "Tools",
+    title: "The operating stack I build with.",
+    lead: "From Grok Bot and AI agents to Apps Script and platform APIs — a wall of tools I move every day to design and run systems.",
   },
   services: {
     eyebrow: "Services",
@@ -471,7 +547,13 @@ const en: Dictionary = {
     eyebrow: "Systems",
     title: "A quick look at selected systems.",
     lead: "Three real systems designed around existing operations. Open a story for the problem, the build, and the result.",
-    openStory: "Open story",
+    openStory: "Open summary",
+    openFullStory: "Open full story",
+    closeDrawer: "Close summary",
+    drawerBottleneck: "Operational bottleneck",
+    drawerApproach: "System approach",
+    drawerStack: "Tech stack",
+    drawerOutcome: "Measurable outcome",
     loc: "LOC",
     badgePro: "Pro",
     badgePersonal: "Personal",
@@ -494,6 +576,39 @@ const en: Dictionary = {
     copy: "Copy email",
     copied: "Copied",
     copyright: "Source stays private.",
+    scope: {
+      eyebrow: "Quick scope",
+      title: "Pick what you need.",
+      lead: "Toggle the engagement type and optional timeline, then copy or send a ready brief.",
+      scopeLegend: "Project type",
+      timelineLegend: "Timeline (optional)",
+      scopesShort: {
+        automation: "Automation",
+        opsTool: "Internal ops tool",
+        fullSystem: "Full custom system",
+      },
+      scopes: {
+        automation:
+          "I need automation for repetitive work around our existing tools (sheets, email, tickets).",
+        opsTool:
+          "I need an internal ops tool for the team — a dashboard, attendance layer, or request path with clear ownership.",
+        fullSystem:
+          "I need a full custom system that connects operations from intake through follow-up.",
+      },
+      timelines: {
+        asap: "As soon as possible",
+        month: "Within a month",
+        flexible: "Flexible",
+      },
+      timelineLine: "Preferred timeline: {timeline}.",
+      briefIntro: "Hi Ali — I'd like to discuss an ops systems project:",
+      briefOutro: "Happy to share the current workflow or sheets when you reply.",
+      briefLabel: "Ready brief",
+      copyBrief: "Copy brief",
+      copied: "Copied",
+      sendBrief: "Send brief",
+      mailSubject: "Ops systems project brief",
+    },
   },
   caseStudy: {
     allWork: "All work",
