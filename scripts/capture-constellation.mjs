@@ -65,21 +65,21 @@ await shot({
   locale: "ar",
   viewport: { width: 1440, height: 900 },
   hoverLabel: "Grok Bot",
-  file: "hero-constellation-ar.png",
+  file: "hero-fixed-ar.png",
 });
 
 await shot({
   locale: "en",
   viewport: { width: 1440, height: 900 },
   hoverLabel: "Figma",
-  file: "hero-constellation-en.png",
+  file: "hero-fixed-en.png",
 });
 
 await shot({
   locale: "ar",
   viewport: { width: 390, height: 844 },
   hoverLabel: "Claude",
-  file: "hero-constellation-mobile.png",
+  file: "hero-fixed-mobile.png",
 });
 
 await browser.close();

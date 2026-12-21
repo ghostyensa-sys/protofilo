@@ -76,9 +76,10 @@ export const aiTools: AiTool[] = [
 ];
 
 /**
- * Desktop constellation anchors — % of the hero constellation stage.
- * Kept clear of the trailing-side visor face (roughly x>62 & y>28) and
- * the leading headline/CTA band (x<42 & y>48).
+ * Desktop constellation anchors — % of the leading open-sky stage
+ * (upper-left in LTR / upper-right in RTL). Stage itself is clipped to
+ * ~2–48% of the hero width and ~10–32% of hero height, so icons never
+ * enter the trailing portrait box or the headline/CTA band below.
  */
 export const constellationLayout: {
   id: ToolId;
@@ -87,39 +88,48 @@ export const constellationLayout: {
   delay: number;
   duration: number;
 }[] = [
-  { id: "grok-bot", x: 50, y: 22, delay: 0, duration: 6.4 },
-  { id: "claude", x: 36, y: 12, delay: 0.4, duration: 7.1 },
-  { id: "cursor", x: 62, y: 10, delay: 0.8, duration: 5.8 },
-  { id: "gemini", x: 26, y: 24, delay: 1.1, duration: 6.8 },
-  { id: "chatgpt", x: 74, y: 18, delay: 0.3, duration: 7.4 },
-  { id: "github", x: 44, y: 6, delay: 1.6, duration: 5.6 },
-  { id: "supabase", x: 56, y: 36, delay: 0.9, duration: 6.2 },
-  { id: "figma", x: 18, y: 14, delay: 1.3, duration: 7.8 },
-  { id: "vercel", x: 80, y: 12, delay: 0.6, duration: 6.0 },
-  { id: "nextjs", x: 32, y: 36, delay: 1.8, duration: 7.2 },
-  { id: "notion", x: 14, y: 32, delay: 0.2, duration: 5.9 },
-  { id: "obsidian", x: 86, y: 28, delay: 1.4, duration: 6.6 },
-  { id: "telegram", x: 46, y: 40, delay: 2.0, duration: 7.0 },
-  { id: "discord", x: 68, y: 32, delay: 0.7, duration: 5.5 },
-  { id: "slack", x: 10, y: 44, delay: 1.5, duration: 6.9 },
-  { id: "whatsapp", x: 90, y: 40, delay: 1.0, duration: 7.5 },
-  { id: "claude-code", x: 28, y: 44, delay: 2.2, duration: 6.3 },
-  { id: "codex", x: 70, y: 6, delay: 1.7, duration: 5.7 },
-  { id: "muse", x: 20, y: 40, delay: 0.5, duration: 7.6 },
-  { id: "hermis-agent", x: 82, y: 22, delay: 1.9, duration: 6.1 },
-  { id: "google-apps-script", x: 8, y: 20, delay: 1.2, duration: 7.3 },
-  { id: "api-webhooks", x: 92, y: 18, delay: 0.1, duration: 5.4 },
-  { id: "hubspot", x: 40, y: 48, delay: 2.4, duration: 6.7 },
-  { id: "zendesk", x: 58, y: 48, delay: 0.35, duration: 7.9 },
-  { id: "microsoft-teams", x: 6, y: 36, delay: 2.1, duration: 6.5 },
-  { id: "railway", x: 94, y: 34, delay: 1.55, duration: 5.8 },
-  { id: "cloudflare", x: 24, y: 6, delay: 2.3, duration: 7.0 },
-  { id: "canva", x: 76, y: 40, delay: 0.85, duration: 6.4 },
-  { id: "prisma", x: 12, y: 8, delay: 1.65, duration: 5.9 },
-  { id: "docker", x: 88, y: 8, delay: 2.05, duration: 7.2 },
+  // Featured centerpiece — slightly larger, gently featured
+  { id: "grok-bot", x: 50, y: 48, delay: 0, duration: 6.4 },
+  // Row 1 — high under the navbar
+  { id: "prisma", x: 7, y: 12, delay: 1.65, duration: 5.9 },
+  { id: "cloudflare", x: 22, y: 10, delay: 2.3, duration: 7.0 },
+  { id: "github", x: 38, y: 14, delay: 1.6, duration: 5.6 },
+  { id: "codex", x: 54, y: 11, delay: 1.7, duration: 5.7 },
+  { id: "docker", x: 70, y: 13, delay: 2.05, duration: 7.2 },
+  { id: "vercel", x: 86, y: 12, delay: 0.6, duration: 6.0 },
+  // Row 2
+  { id: "google-apps-script", x: 6, y: 34, delay: 1.2, duration: 7.3 },
+  { id: "figma", x: 20, y: 32, delay: 1.3, duration: 7.8 },
+  { id: "claude", x: 34, y: 36, delay: 0.4, duration: 7.1 },
+  { id: "cursor", x: 66, y: 34, delay: 0.8, duration: 5.8 },
+  { id: "chatgpt", x: 80, y: 36, delay: 0.3, duration: 7.4 },
+  { id: "api-webhooks", x: 94, y: 32, delay: 0.1, duration: 5.4 },
+  // Row 3 — around Grok
+  { id: "notion", x: 10, y: 56, delay: 0.2, duration: 5.9 },
+  { id: "gemini", x: 24, y: 54, delay: 1.1, duration: 6.8 },
+  { id: "nextjs", x: 38, y: 58, delay: 1.8, duration: 7.2 },
+  { id: "hermis-agent", x: 62, y: 56, delay: 1.9, duration: 6.1 },
+  { id: "obsidian", x: 76, y: 58, delay: 1.4, duration: 6.6 },
+  { id: "railway", x: 92, y: 54, delay: 1.55, duration: 5.8 },
+  // Row 4 — lower edge of open sky, still above headline
+  { id: "microsoft-teams", x: 8, y: 76, delay: 2.1, duration: 6.5 },
+  { id: "slack", x: 22, y: 80, delay: 1.5, duration: 6.9 },
+  { id: "muse", x: 36, y: 78, delay: 0.5, duration: 7.6 },
+  { id: "telegram", x: 50, y: 82, delay: 2.0, duration: 7.0 },
+  { id: "discord", x: 64, y: 76, delay: 0.7, duration: 5.5 },
+  { id: "supabase", x: 78, y: 80, delay: 0.9, duration: 6.2 },
+  { id: "canva", x: 92, y: 78, delay: 0.85, duration: 6.4 },
+  // Soft fillers tucked into gaps (still above headline)
+  { id: "claude-code", x: 14, y: 94, delay: 2.2, duration: 6.3 },
+  { id: "hubspot", x: 42, y: 94, delay: 2.4, duration: 6.7 },
+  { id: "zendesk", x: 58, y: 92, delay: 0.35, duration: 7.9 },
+  { id: "whatsapp", x: 84, y: 94, delay: 1.0, duration: 7.5 },
 ];
 
-/** Mobile cluster — compact, non-overlapping, above the portrait. */
+/**
+ * Mobile cluster — tight upper band under the navbar, above the
+ * headline + portrait. Full-width open sky, short height only.
+ */
 export const constellationLayoutMobile: {
   id: ToolId;
   x: number;
@@ -127,34 +137,34 @@ export const constellationLayoutMobile: {
   delay: number;
   duration: number;
 }[] = [
-  { id: "grok-bot", x: 50, y: 22, delay: 0, duration: 6.4 },
-  { id: "claude", x: 28, y: 12, delay: 0.4, duration: 7.1 },
-  { id: "cursor", x: 72, y: 12, delay: 0.8, duration: 5.8 },
-  { id: "gemini", x: 18, y: 28, delay: 1.1, duration: 6.8 },
-  { id: "chatgpt", x: 82, y: 28, delay: 0.3, duration: 7.4 },
-  { id: "github", x: 42, y: 8, delay: 1.6, duration: 5.6 },
-  { id: "supabase", x: 58, y: 34, delay: 0.9, duration: 6.2 },
-  { id: "figma", x: 12, y: 16, delay: 1.3, duration: 7.8 },
-  { id: "vercel", x: 88, y: 16, delay: 0.6, duration: 6.0 },
-  { id: "nextjs", x: 34, y: 36, delay: 1.8, duration: 7.2 },
-  { id: "notion", x: 66, y: 8, delay: 0.2, duration: 5.9 },
-  { id: "obsidian", x: 22, y: 42, delay: 1.4, duration: 6.6 },
-  { id: "telegram", x: 78, y: 42, delay: 2.0, duration: 7.0 },
-  { id: "discord", x: 50, y: 40, delay: 0.7, duration: 5.5 },
-  { id: "slack", x: 8, y: 36, delay: 1.5, duration: 6.9 },
-  { id: "whatsapp", x: 92, y: 36, delay: 1.0, duration: 7.5 },
-  { id: "claude-code", x: 38, y: 48, delay: 2.2, duration: 6.3 },
-  { id: "codex", x: 62, y: 48, delay: 1.7, duration: 5.7 },
-  { id: "muse", x: 14, y: 50, delay: 0.5, duration: 7.6 },
-  { id: "hermis-agent", x: 86, y: 50, delay: 1.9, duration: 6.1 },
-  { id: "google-apps-script", x: 6, y: 24, delay: 1.2, duration: 7.3 },
-  { id: "api-webhooks", x: 94, y: 24, delay: 0.1, duration: 5.4 },
-  { id: "hubspot", x: 30, y: 54, delay: 2.4, duration: 6.7 },
-  { id: "zendesk", x: 70, y: 54, delay: 0.35, duration: 7.9 },
-  { id: "microsoft-teams", x: 46, y: 56, delay: 2.1, duration: 6.5 },
-  { id: "railway", x: 54, y: 14, delay: 1.55, duration: 5.8 },
-  { id: "cloudflare", x: 24, y: 4, delay: 2.3, duration: 7.0 },
-  { id: "canva", x: 76, y: 4, delay: 0.85, duration: 6.4 },
-  { id: "prisma", x: 10, y: 8, delay: 1.65, duration: 5.9 },
-  { id: "docker", x: 90, y: 8, delay: 2.05, duration: 7.2 },
+  { id: "grok-bot", x: 50, y: 46, delay: 0, duration: 6.4 },
+  { id: "prisma", x: 8, y: 12, delay: 1.65, duration: 5.9 },
+  { id: "cloudflare", x: 24, y: 10, delay: 2.3, duration: 7.0 },
+  { id: "github", x: 40, y: 14, delay: 1.6, duration: 5.6 },
+  { id: "codex", x: 58, y: 11, delay: 1.7, duration: 5.7 },
+  { id: "docker", x: 74, y: 13, delay: 2.05, duration: 7.2 },
+  { id: "vercel", x: 90, y: 12, delay: 0.6, duration: 6.0 },
+  { id: "google-apps-script", x: 6, y: 34, delay: 1.2, duration: 7.3 },
+  { id: "figma", x: 20, y: 32, delay: 1.3, duration: 7.8 },
+  { id: "claude", x: 34, y: 36, delay: 0.4, duration: 7.1 },
+  { id: "cursor", x: 66, y: 34, delay: 0.8, duration: 5.8 },
+  { id: "chatgpt", x: 80, y: 36, delay: 0.3, duration: 7.4 },
+  { id: "api-webhooks", x: 94, y: 32, delay: 0.1, duration: 5.4 },
+  { id: "notion", x: 10, y: 56, delay: 0.2, duration: 5.9 },
+  { id: "gemini", x: 26, y: 54, delay: 1.1, duration: 6.8 },
+  { id: "nextjs", x: 40, y: 58, delay: 1.8, duration: 7.2 },
+  { id: "hermis-agent", x: 62, y: 56, delay: 1.9, duration: 6.1 },
+  { id: "obsidian", x: 78, y: 58, delay: 1.4, duration: 6.6 },
+  { id: "railway", x: 92, y: 54, delay: 1.55, duration: 5.8 },
+  { id: "microsoft-teams", x: 8, y: 76, delay: 2.1, duration: 6.5 },
+  { id: "slack", x: 22, y: 80, delay: 1.5, duration: 6.9 },
+  { id: "muse", x: 36, y: 78, delay: 0.5, duration: 7.6 },
+  { id: "telegram", x: 50, y: 82, delay: 2.0, duration: 7.0 },
+  { id: "discord", x: 64, y: 76, delay: 0.7, duration: 5.5 },
+  { id: "supabase", x: 78, y: 80, delay: 0.9, duration: 6.2 },
+  { id: "canva", x: 92, y: 78, delay: 0.85, duration: 6.4 },
+  { id: "claude-code", x: 16, y: 94, delay: 2.2, duration: 6.3 },
+  { id: "hubspot", x: 42, y: 94, delay: 2.4, duration: 6.7 },
+  { id: "zendesk", x: 58, y: 92, delay: 0.35, duration: 7.9 },
+  { id: "whatsapp", x: 84, y: 94, delay: 1.0, duration: 7.5 },
 ];
