@@ -98,8 +98,8 @@ export function SiteHeader({
                 aria-current={current === link.id ? "true" : undefined}
                 className={
                   current === link.id
-                    ? "text-[var(--accent-deep)]"
-                    : "text-[var(--ink-soft)] transition hover:text-[var(--ink)]"
+                    ? "text-[var(--accent-deep)] underline decoration-[var(--accent)] decoration-2 underline-offset-[0.55rem]"
+                    : "text-[var(--ink-soft)] transition hover:text-[var(--accent-deep)]"
                 }
               >
                 {link.label}
@@ -136,7 +136,7 @@ export function SiteHeader({
                 className={`py-3 text-base ${
                   current === link.id
                     ? "text-[var(--accent-deep)]"
-                    : "text-[var(--ink)]"
+                    : "text-[var(--ink)] hover:text-[var(--accent-deep)]"
                 }`}
               >
                 {link.label}

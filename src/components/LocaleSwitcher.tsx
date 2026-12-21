@@ -36,8 +36,8 @@ export function LocaleSwitcher({
                 : ""
             } ${
               active
-                ? "bg-[var(--ink)] text-[var(--paper)]"
-                : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                ? "bg-[var(--accent)] text-[#f7fbfb] dark:text-[#0a1218]"
+                : "text-[var(--ink-soft)] hover:text-[var(--accent-deep)]"
             }`}
             aria-current={active ? "page" : undefined}
             onPointerDown={(event) => {
