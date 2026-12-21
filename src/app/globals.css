@@ -28,6 +28,8 @@
   --spot-crimson: #c4283a;
   --spot-x: -9999px;
   --spot-y: -9999px;
+  --px: -9999px;
+  --py: -9999px;
   --background: var(--paper);
   --foreground: var(--ink);
   --surface-border: color-mix(in srgb, var(--ink) 12%, transparent);
@@ -312,38 +314,38 @@ html[lang="ar"] .eyebrow {
 .hero-stage-glow {
   background:
     radial-gradient(
-      ellipse 48% 42% at 68% 48%,
-      var(--hero-glow-cobalt),
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 36% 34% at 72% 42%,
-      var(--hero-glow-crimson),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 40% 36% at 22% 70%,
-      rgba(29, 78, 216, 0.14),
+      ellipse 34% 30% at 72% 52%,
+      color-mix(in srgb, var(--hero-glow-cobalt) 70%, transparent),
       transparent 72%
+    ),
+    radial-gradient(
+      ellipse 24% 22% at 76% 44%,
+      color-mix(in srgb, var(--hero-glow-crimson) 55%, transparent),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 28% 26% at 20% 74%,
+      rgba(29, 78, 216, 0.1),
+      transparent 76%
     );
 }
 
 html[dir="rtl"] .hero-stage-glow {
   background:
     radial-gradient(
-      ellipse 48% 42% at 32% 48%,
-      var(--hero-glow-cobalt),
-      transparent 68%
-    ),
-    radial-gradient(
-      ellipse 36% 34% at 28% 42%,
-      var(--hero-glow-crimson),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 40% 36% at 78% 70%,
-      rgba(29, 78, 216, 0.14),
+      ellipse 34% 30% at 28% 52%,
+      color-mix(in srgb, var(--hero-glow-cobalt) 70%, transparent),
       transparent 72%
+    ),
+    radial-gradient(
+      ellipse 24% 22% at 24% 44%,
+      color-mix(in srgb, var(--hero-glow-crimson) 55%, transparent),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 28% 26% at 80% 74%,
+      rgba(29, 78, 216, 0.1),
+      transparent 76%
     );
 }
 
@@ -395,25 +397,6 @@ html[dir="rtl"] .scroll-progress {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-}
-
-.spotlight-card::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in srgb, var(--crimson) 18%, transparent),
-    transparent 55%
-  );
-  z-index: 0;
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
 }
 
 .spotlight-card > * {
@@ -533,36 +516,50 @@ html[dir="rtl"] .marquee-track {
   }
 }
 
-/* Architectural micro-mesh revealed only inside the spotlight mask */
-.spot-mesh {
+/*
+  Precision cursor micro-dot mesh — tight 160px falloff, zero fog blob.
+  Driven by --px/--py set directly from pointermove (no spring lag).
+*/
+.cursor-spotlight-mesh {
   background-image:
     radial-gradient(
       circle,
-      color-mix(in srgb, var(--spot-cobalt) 55%, transparent) 0.55px,
+      color-mix(in srgb, var(--spot-cobalt) 70%, transparent) 0.55px,
       transparent 0.7px
     ),
     radial-gradient(
       circle,
-      color-mix(in srgb, var(--spot-crimson) 40%, transparent) 0.45px,
+      color-mix(in srgb, var(--spot-crimson) 50%, transparent) 0.45px,
       transparent 0.65px
     );
   background-size:
-    14px 14px,
-    14px 14px;
+    12px 12px,
+    12px 12px;
   background-position:
     0 0,
-    7px 7px;
+    6px 6px;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(
+    160px circle at var(--px) var(--py),
+    #000 0%,
+    #000 42%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    160px circle at var(--px) var(--py),
+    #000 0%,
+    #000 42%,
+    transparent 72%
+  );
 }
 
 /*
-  Specular border sheen on interactive cards — edges catch crimson→cobalt
-  as the spring-smoothed spotlight nears.
+  Razor-sharp 1px specular card borders — illuminate only under the cursor.
 */
 .spot-card {
   isolation: isolate;
 }
 
-/* Keep ::before anchored without overriding intentional `absolute` drawers */
 .spot-card:not(.absolute) {
   position: relative;
 }
@@ -576,10 +573,10 @@ html[dir="rtl"] .marquee-track {
   border-radius: inherit;
   padding: 1px;
   background: radial-gradient(
-    220px circle at var(--spot-x) var(--spot-y),
-    color-mix(in srgb, var(--spot-crimson) 75%, white) 0%,
-    color-mix(in srgb, var(--spot-cobalt) 55%, transparent) 38%,
-    transparent 68%
+    160px circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--spot-crimson) 85%, white) 0%,
+    color-mix(in srgb, var(--spot-cobalt) 60%, transparent) 36%,
+    transparent 70%
   );
   background-attachment: fixed;
   -webkit-mask:
@@ -590,12 +587,16 @@ html[dir="rtl"] .marquee-track {
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0.85;
-  transition: opacity 0.25s ease;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
 }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .spot-card::before {
+    display: none;
+  }
+
+  .cursor-spotlight-mesh {
     display: none;
   }
 
@@ -622,7 +623,119 @@ html[dir="rtl"] .marquee-track {
   }
 }
 
-/* ——— Tools spotlight wall ——— */
+/* ——— Hero brand constellation ——— */
+.constellation-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, #f8fafc 5%, transparent);
+  border-radius: 32%;
+  background: transparent;
+  color: color-mix(in srgb, #f8fafc 72%, transparent);
+  opacity: var(--orb-opacity, 0.32);
+  cursor: default;
+  transform: scale(1);
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.22s ease,
+    background-color 0.18s ease,
+    filter 0.18s ease;
+  filter: saturate(calc(0.15 + var(--orb-tint, 0) * 0.85))
+    brightness(calc(0.85 + var(--orb-tint, 0) * 0.2));
+}
+
+.constellation-orb__glyph {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.constellation-orb--float {
+  animation: constellation-float var(--orb-duration, 6.5s) ease-in-out
+    var(--orb-delay, 0s) infinite;
+}
+
+.constellation-orb--featured {
+  border-color: color-mix(in srgb, var(--orb-brand, #f8fafc) 22%, transparent);
+  background: color-mix(in srgb, var(--orb-brand, #f8fafc) 6%, transparent);
+}
+
+.constellation-halo {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--orb-brand, #f8fafc) 28%, transparent) 0%,
+    transparent 68%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.constellation-orb--hot {
+  z-index: 5;
+  opacity: 1 !important;
+  color: var(--orb-brand, #f8fafc);
+  transform: scale(1.18);
+  border-color: color-mix(in srgb, var(--orb-brand, #f8fafc) 55%, transparent);
+  background: color-mix(in srgb, var(--orb-brand, #f8fafc) 10%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--orb-brand, #f8fafc) 40%, transparent);
+  filter: none;
+  animation-play-state: paused;
+}
+
+.constellation-pill {
+  position: absolute;
+  bottom: calc(100% + 0.45rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #f8fafc 16%, transparent);
+  background: color-mix(in srgb, #05070b 82%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: #f8fafc;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.constellation-pill__dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+@keyframes constellation-float {
+  0%,
+  100% {
+    translate: 0 -6px;
+  }
+  50% {
+    translate: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-orb--float {
+    animation: none;
+  }
+}
+
+/* ——— Tools spotlight wall (legacy; section removed from page) ——— */
 .tools-spotlight {
   --mouse-x: 50%;
   --mouse-y: 50%;
@@ -806,6 +919,7 @@ html[lang="ar"] .tools-tile__label {
   .reveal,
   .hero-drift,
   .tools-tile,
+  .constellation-orb--float,
   .marquee-track,
   .contact-sheen::after {
     animation: none !important;

@@ -14,6 +14,10 @@ type SpotlightCardProps = HTMLAttributes<HTMLElement> & {
   href?: string;
 };
 
+/**
+ * Card with razor-sharp 1px specular border that tracks the cursor —
+ * no foggy radial fill blob.
+ */
 export function SpotlightCard({
   children,
   className = "",
@@ -27,17 +31,21 @@ export function SpotlightCard({
     const node = ref.current;
     if (!node) return;
     const rect = node.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    node.style.setProperty("--spot-x", `${x}%`);
-    node.style.setProperty("--spot-y", `${y}%`);
+    // Local coords for the border mask; document --spot-x/--spot-y also drive fixed borders
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    node.style.setProperty("--card-spot-x", `${x}px`);
+    node.style.setProperty("--card-spot-y", `${y}px`);
   }
 
   const shared = {
     ref: ref as never,
     onMouseMove: onMove,
-    className: `spotlight-card ${className}`,
-    style: { "--spot-x": "50%", "--spot-y": "40%" } as CSSProperties,
+    className: `spotlight-card spot-card ${className}`,
+    style: {
+      "--card-spot-x": "50%",
+      "--card-spot-y": "40%",
+    } as CSSProperties,
     ...props,
   };
 
