@@ -109,7 +109,7 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
     <div
       ref={stageRef}
       id="tools"
-      className="hero-constellation pointer-events-none absolute inset-x-0 top-[4.5rem] z-[15] h-[28%] sm:top-[10%] sm:h-[55%] lg:top-[9%] lg:h-[58%]"
+      className="hero-constellation pointer-events-none absolute inset-x-[2%] top-[4.5rem] z-[15] h-[6rem] sm:inset-x-auto sm:start-[2%] sm:top-[10%] sm:h-[22%] sm:w-[42%] lg:top-[10%] lg:h-[22%] lg:w-[42%]"
       aria-label="Tools"
     >
       <ul className="relative h-full w-full list-none">
@@ -119,14 +119,16 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
           const featured = Boolean(tool.featured);
           const hovered = hoverId === tool.id;
           const prox = proximity[tool.id] ?? 0;
+          // Mirror within the leading open-sky stage for RTL.
           const x = isRtl ? 100 - slot.x : slot.x;
+          // ~28–34px glyphs; Grok Bot slightly larger (~42–46px).
           const size = featured
             ? narrow
-              ? 52
-              : 60
+              ? 42
+              : 46
             : narrow
-              ? 32
-              : 38;
+              ? 28
+              : 32;
           const opacity = hovered
             ? 1
             : REST_OPACITY + prox * (0.72 - REST_OPACITY);
