@@ -79,17 +79,17 @@ export function SiteHeader({
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--ink)]/10 bg-[var(--paper)]/80 backdrop-blur-xl supports-[backdrop-filter]:bg-[var(--paper)]/70">
-      <div className="frame flex h-14 items-center justify-between gap-3">
+      <div className="frame flex h-14 items-center justify-between gap-3 sm:gap-4">
         <Link
           href={`/${locale}`}
-          className="font-display min-w-0 truncate text-lg text-[var(--ink)] transition hover:text-[var(--accent-deep)]"
+          className="font-display min-w-0 shrink truncate text-[1.05rem] text-[var(--ink)] transition hover:text-[var(--accent-deep)] sm:text-lg"
         >
           {dictionary.hero.name}
         </Link>
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
           <nav
             aria-label={dictionary.nav.menu}
-            className="hidden items-center gap-5 text-sm md:flex"
+            className="hidden items-center gap-4 text-sm md:flex lg:gap-5"
           >
             {links.map((link) => (
               <a

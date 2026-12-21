@@ -21,6 +21,18 @@ export type Dictionary = {
     lead: string;
     ctaServices: string;
     ctaWork: string;
+    visual: {
+      panelEyebrow: string;
+      panelTitle: string;
+      live: string;
+      intake: string;
+      route: string;
+      resolve: string;
+      followUp: string;
+      throughput: string;
+      metric: string;
+      metricValue: string;
+    };
   };
   about: {
     eyebrow: string;
@@ -140,6 +152,18 @@ const ar: Dictionary = {
     lead: "أساعد الشركات الناشئة على النمو عبر أنظمة عملية تزيل اختناقات التشغيل والعمل المتكرر، حتى يتفرغ الفريق لما يصنع الفرق فعلًا.",
     ctaServices: "استعرض الخدمات",
     ctaWork: "شاهد الأنظمة",
+    visual: {
+      panelEyebrow: "تشغيل حي",
+      panelTitle: "مسار العمليات",
+      live: "مباشر",
+      intake: "استقبال",
+      route: "توجيه",
+      resolve: "حل",
+      followUp: "متابعة",
+      throughput: "حجم المعالجة",
+      metric: "مستوى الخدمة",
+      metricValue: "96%",
+    },
   },
   about: {
     eyebrow: "نبذة",
@@ -255,10 +279,22 @@ const en: Dictionary = {
   hero: {
     eyebrow: "Independent systems partner for startups",
     name: "Ali Al Aidarous",
-    headline: "Scale the business. Automate the busywork.",
+    headline: "Scale your ops. Automate the repetitive.",
     lead: "I help startups scale by building practical systems that remove operational bottlenecks and repetitive work — so your team can focus on what matters most.",
     ctaServices: "View services",
     ctaWork: "See the systems",
+    visual: {
+      panelEyebrow: "Live ops",
+      panelTitle: "Workflow lane",
+      live: "Live",
+      intake: "Intake",
+      route: "Route",
+      resolve: "Resolve",
+      followUp: "Follow-up",
+      throughput: "Throughput",
+      metric: "Service level",
+      metricValue: "96%",
+    },
   },
   about: {
     eyebrow: "About",
