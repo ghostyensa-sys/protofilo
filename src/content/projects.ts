@@ -60,6 +60,7 @@ export type LocalizedProject = {
   slug: string;
   title: string;
   level: ProjectLevel;
+  featured?: boolean;
   hook: string;
   summary: string;
   outcome: string;
@@ -785,6 +786,7 @@ export function localizeProject(
     slug: project.slug,
     title: project.title[locale],
     level: project.level,
+    featured: project.featured,
     hook: project.hook[locale],
     summary: project.summary[locale],
     outcome: project.outcome[locale],

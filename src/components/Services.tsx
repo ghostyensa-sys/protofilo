@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { MagneticButton } from "@/components/MagneticButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import {
   engagementSteps,
   services,
@@ -70,9 +72,9 @@ export function Services({
               />
             ))}
           </ol>
-          <a href="#contact" className="btn btn-primary mt-8">
+          <MagneticButton href="#contact" className="btn btn-primary mt-8">
             {dictionary.services.cta}
-          </a>
+          </MagneticButton>
         </Reveal>
       </div>
     </section>
@@ -154,13 +156,17 @@ function ServiceShell({
 
   return (
     <Reveal y={24}>
-      <motion.article
-        className={`overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] transition-[border-color] duration-300 ${className}`}
-        whileHover={reduce ? undefined : { y: -4 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      <SpotlightCard
+        as="article"
+        className={`overflow-hidden border border-[var(--surface-border)] bg-[var(--paper)] transition-[border-color,transform] duration-300 hover:border-[var(--crimson)]/45 ${className}`}
       >
-        {children}
-      </motion.article>
+        <motion.div
+          whileHover={reduce ? undefined : { y: -3 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.div>
+      </SpotlightCard>
     </Reveal>
   );
 }
