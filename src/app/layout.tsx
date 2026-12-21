@@ -35,8 +35,8 @@ const arabic = IBM_Plex_Sans_Arabic({
 
 const arabicDisplay = Cairo({
   variable: "--font-display-ar",
-  subsets: ["arabic", "latin"],
-  weight: ["500", "600", "700"],
+  subsets: ["arabic"],
+  // Cairo is a variable font — omit `weight` so next/font emits a single query.
   display: "swap",
   preload: false,
 });
