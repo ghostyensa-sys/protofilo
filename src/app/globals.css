@@ -327,26 +327,8 @@ html[lang="ar"] .tracking-wide {
   filter: blur(4px);
 }
 
-.hero-depth-type {
-  overflow: hidden;
-}
-
-.hero-depth-type .frame {
-  max-width: none;
-  padding-inline: 0;
-  white-space: nowrap;
-}
-
-.hero-depth-word {
-  color: color-mix(in srgb, var(--ink) 7%, transparent);
-}
-
-.dark .hero-depth-word {
-  color: color-mix(in srgb, var(--ink) 11%, transparent);
-}
-
-html[dir="rtl"] .hero-depth-type .frame {
-  text-align: end;
+.hero-ops {
+  isolation: isolate;
 }
 
 @keyframes rise {
