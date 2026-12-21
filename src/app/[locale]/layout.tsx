@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { SiteHeader } from "@/components/SiteHeader";
 import { contact } from "@/content/contact";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -79,6 +80,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <a href="#main" className="skip-link">
         {dictionary.skip}
       </a>
+      <ScrollProgress />
       <SiteHeader locale={locale} dictionary={dictionary} />
       {children}
     </div>

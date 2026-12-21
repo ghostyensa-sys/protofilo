@@ -7,6 +7,7 @@ export type Dictionary = {
     description: string;
   };
   nav: {
+    brand: string;
     about: string;
     work: string;
     services: string;
@@ -14,14 +15,25 @@ export type Dictionary = {
     contact: string;
     menu: string;
     close: string;
+    cta: string;
   };
   hero: {
     eyebrow: string;
     name: string;
-    headline: string;
+    wordmark: string;
+    subline: [string, string];
     lead: string;
     ctaServices: string;
     ctaWork: string;
+    scroll: string;
+    meta: {
+      roleLabel: string;
+      roleValue: string;
+      focusLabel: string;
+      focusValue: string;
+      availabilityLabel: string;
+      availabilityValue: string;
+    };
     visual: {
       panelEyebrow: string;
       panelTitle: string;
@@ -34,6 +46,9 @@ export type Dictionary = {
       metric: string;
       metricValue: string;
     };
+  };
+  marquee: {
+    items: string[];
   };
   about: {
     eyebrow: string;
@@ -67,6 +82,15 @@ export type Dictionary = {
     sheetsHint: string;
     afterSalesLabel: string;
   };
+  process: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    steps: {
+      title: string;
+      detail: string;
+    }[];
+  };
   work: {
     eyebrow: string;
     title: string;
@@ -79,6 +103,8 @@ export type Dictionary = {
     drawerStack: string;
     drawerOutcome: string;
     loc: string;
+    badgePro: string;
+    badgePersonal: string;
   };
   stages: {
     issue: string;
@@ -94,6 +120,9 @@ export type Dictionary = {
     whatsapp: string;
     email: string;
     linkedin: string;
+    github: string;
+    copy: string;
+    copied: string;
     copyright: string;
     scope: {
       eyebrow: string;
@@ -174,6 +203,7 @@ const ar: Dictionary = {
       "علي العيدروس يبني أنظمة عملية للشركات الناشئة: لوحات تشغيل، أتمتة الجداول، الحضور، الرواتب، والموارد البشرية، حول طريقة العمل الحالية.",
   },
   nav: {
+    brand: "علي",
     about: "نبذة",
     work: "الأنظمة",
     services: "الخدمات",
@@ -181,14 +211,25 @@ const ar: Dictionary = {
     contact: "تواصل",
     menu: "القائمة",
     close: "إغلاق",
+    cta: "ابدأ حوارًا",
   },
   hero: {
     eyebrow: "شريك مستقل لبناء أنظمة الشركات الناشئة",
     name: HERO_WORDMARK.ar,
-    headline: "وسّع عملك، وأتمت المهام المتكررة.",
+    wordmark: HERO_WORDMARK.ar,
+    subline: ["أنظمة تُبنى", "لتعمل بصمت."],
     lead: "أساعد الشركات الناشئة على النمو عبر أنظمة عملية تزيل اختناقات التشغيل والعمل المتكرر، حتى يتفرغ الفريق لما يصنع الفرق فعلًا.",
     ctaServices: "استعرض الخدمات",
     ctaWork: "شاهد الأنظمة",
+    scroll: "مرّر",
+    meta: {
+      roleLabel: "الدور",
+      roleValue: "شريك أنظمة",
+      focusLabel: "التركيز",
+      focusValue: "تشغيل وأتمتة",
+      availabilityLabel: "التوفر",
+      availabilityValue: "اليمن · عن بُعد",
+    },
     visual: {
       panelEyebrow: "تشغيل حي",
       panelTitle: "مسار العمليات",
@@ -201,6 +242,20 @@ const ar: Dictionary = {
       metric: "مستوى الخدمة",
       metricValue: "96%",
     },
+  },
+  marquee: {
+    items: [
+      "لوحات تشغيل",
+      "أتمتة الجداول",
+      "تجربة العملاء",
+      "الحضور والرواتب",
+      "سير عمل بالذكاء الاصطناعي",
+      "Next.js",
+      "TypeScript",
+      "Motion",
+      "Tailwind CSS",
+      "تصميم الأنظمة",
+    ],
   },
   about: {
     eyebrow: "نبذة",
@@ -222,7 +277,8 @@ const ar: Dictionary = {
     cta: "خلّنا نتكلم عن سير عملك",
     modelEyebrow: "طريقة التعاون",
     modelTitle: "تنفيذ مرة واحدة، وتشغيل شهري.",
-    modelLead: "النظام يُبنى لشركتك، ويبقى تحت التشغيل والصيانة مقابل اشتراك شهري. لا أسعار منشورة هنا؛ كل عمل يُسعّر بعد فهم سير العمل.",
+    modelLead:
+      "النظام يُبنى لشركتك، ويبقى تحت التشغيل والصيانة مقابل اشتراك شهري. لا أسعار منشورة هنا؛ كل عمل يُسعّر بعد فهم سير العمل.",
     problem: "المشكلة",
     outcome: "النتيجة",
     seeSystem: "شاهد النظام",
@@ -233,6 +289,29 @@ const ar: Dictionary = {
     dashboardMock: "معاينة اللوحة",
     sheetsHint: "فوق الجداول التي تستخدمونها الآن",
     afterSalesLabel: "ما بعد البيع",
+  },
+  process: {
+    eyebrow: "المنهج",
+    title: "من الاختناق إلى نظام يعمل كل يوم.",
+    lead: "مسار واضح من فهم سير العمل الحالي إلى بناء وتشغيل ما يعتمد عليه الفريق.",
+    steps: [
+      {
+        title: "استكشاف",
+        detail: "نبدأ من الجدول أو المحادثة أو البريد حيث يجري العمل فعلًا.",
+      },
+      {
+        title: "تصميم",
+        detail: "نرسم المسار، والأدوار، ونقاط التسليم قبل كتابة أي سطر.",
+      },
+      {
+        title: "بناء",
+        detail: "ننفّذ نظامًا عمليًا فوق أدواتكم الحالية — لا استبدال بلا داعٍ.",
+      },
+      {
+        title: "تشغيل",
+        detail: "نثبّت الإيقاع اليومي، والمتابعة، والتحسين المستمر مع الفريق.",
+      },
+    ],
   },
   work: {
     eyebrow: "الأنظمة",
@@ -246,6 +325,8 @@ const ar: Dictionary = {
     drawerStack: "التقنيات",
     drawerOutcome: "النتيجة المقاسة",
     loc: "سطر",
+    badgePro: "احترافي",
+    badgePersonal: "شخصي",
   },
   stages: {
     issue: "المشكلة",
@@ -261,6 +342,9 @@ const ar: Dictionary = {
     whatsapp: "واتساب",
     email: "البريد",
     linkedin: "لينكدإن",
+    github: "غيت هب",
+    copy: "نسخ البريد",
+    copied: "تم النسخ",
     copyright: "المصدر يبقى خاصًا.",
     scope: {
       eyebrow: "نطاق سريع",
@@ -344,6 +428,7 @@ const en: Dictionary = {
       "Ali Al Aidarous builds practical systems for startups: dashboards, spreadsheet automation, attendance, payroll, and HR workflows around the tools you already use.",
   },
   nav: {
+    brand: "GHOST",
     about: "About",
     work: "Systems",
     services: "Services",
@@ -351,14 +436,25 @@ const en: Dictionary = {
     contact: "Contact",
     menu: "Menu",
     close: "Close",
+    cta: "Start a talk",
   },
   hero: {
     eyebrow: "Independent systems partner for startups",
     name: HERO_WORDMARK.en,
-    headline: "Scale your ops. Automate the repetitive.",
+    wordmark: HERO_WORDMARK.en,
+    subline: ["Systems built", "to outlast noise."],
     lead: "I help startups scale by building practical systems that remove operational bottlenecks and repetitive work — so your team can focus on what matters most.",
     ctaServices: "View services",
     ctaWork: "See the systems",
+    scroll: "Scroll",
+    meta: {
+      roleLabel: "Role",
+      roleValue: "Systems partner",
+      focusLabel: "Focus",
+      focusValue: "Ops & automation",
+      availabilityLabel: "Availability",
+      availabilityValue: "Yemen · Remote",
+    },
     visual: {
       panelEyebrow: "Live ops",
       panelTitle: "Workflow lane",
@@ -371,6 +467,20 @@ const en: Dictionary = {
       metric: "Service level",
       metricValue: "96%",
     },
+  },
+  marquee: {
+    items: [
+      "Ops dashboards",
+      "Spreadsheet automation",
+      "Customer experience",
+      "Attendance & payroll",
+      "AI workflows",
+      "Next.js",
+      "TypeScript",
+      "Motion",
+      "Tailwind CSS",
+      "Systems design",
+    ],
   },
   about: {
     eyebrow: "About",
@@ -394,7 +504,8 @@ const en: Dictionary = {
     cta: "Talk about your workflow",
     modelEyebrow: "How engagement works",
     modelTitle: "One-time build. Monthly operation.",
-    modelLead: "The system is built for your company and stays running under a monthly subscription. No public prices — each engagement is scoped after the workflow is understood.",
+    modelLead:
+      "The system is built for your company and stays running under a monthly subscription. No public prices — each engagement is scoped after the workflow is understood.",
     problem: "The problem",
     outcome: "The result",
     seeSystem: "See the system",
@@ -405,6 +516,32 @@ const en: Dictionary = {
     dashboardMock: "Dashboard preview",
     sheetsHint: "On the sheets you already use",
     afterSalesLabel: "After-sales",
+  },
+  process: {
+    eyebrow: "Method",
+    title: "From bottleneck to a system the team runs daily.",
+    lead: "A clear path from understanding the current workflow to building and operating what the team depends on.",
+    steps: [
+      {
+        title: "Discover",
+        detail:
+          "Start from the spreadsheet, chat, or inbox where the work already lives.",
+      },
+      {
+        title: "Design",
+        detail: "Map the lane, roles, and handoffs before writing a line.",
+      },
+      {
+        title: "Build",
+        detail:
+          "Ship a practical system on the tools you already use — no unnecessary replacement.",
+      },
+      {
+        title: "Operate",
+        detail:
+          "Lock the daily rhythm, follow-ups, and continuous improvement with the team.",
+      },
+    ],
   },
   work: {
     eyebrow: "Systems",
@@ -418,6 +555,8 @@ const en: Dictionary = {
     drawerStack: "Tech stack",
     drawerOutcome: "Measurable outcome",
     loc: "LOC",
+    badgePro: "Pro",
+    badgePersonal: "Personal",
   },
   stages: {
     issue: "Issue",
@@ -433,6 +572,9 @@ const en: Dictionary = {
     whatsapp: "WhatsApp",
     email: "Email",
     linkedin: "LinkedIn",
+    github: "GitHub",
+    copy: "Copy email",
+    copied: "Copied",
     copyright: "Source stays private.",
     scope: {
       eyebrow: "Quick scope",

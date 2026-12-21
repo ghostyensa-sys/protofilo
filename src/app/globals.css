@@ -3,43 +3,53 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  MIRAGE tokens — one accent pulled from the hero artwork (ops teal).
-  Light and dark both keep sharp contrast; glow stays intentional, never washed.
+  MIRAGE tokens — electric crimson-pink + cobalt on obsidian,
+  alabaster editorial below the fold in light mode.
 */
 :root {
-  --paper: #f0f4f2;
-  --paper-2: #e4ebe7;
-  --ink: #0a1218;
-  --ink-soft: #354150;
-  --muted: #576574;
-  --accent: #2d8c94;
-  --accent-deep: #1a636a;
-  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-  --hero-glow: rgba(45, 140, 148, 0.28);
-  --hero-shade: rgba(10, 18, 24, 0.1);
+  --obsidian: #05070b;
+  --alabaster: #f8fafc;
+  --cobalt: #1d4ed8;
+  --crimson: #ff2e63;
+  --crimson-hot: #ff4574;
+  --silver: #a1a1aa;
+  --paper: #f8fafc;
+  --paper-2: #eef1f5;
+  --ink: #05070b;
+  --ink-soft: #3f3f46;
+  --muted: #71717a;
+  --accent: #ff2e63;
+  --accent-deep: #e11d48;
+  --accent-soft: color-mix(in srgb, var(--crimson) 14%, transparent);
+  --cobalt-soft: color-mix(in srgb, var(--cobalt) 18%, transparent);
+  --hero-glow-cobalt: rgba(29, 78, 216, 0.34);
+  --hero-glow-crimson: rgba(255, 46, 99, 0.28);
   --spot-cobalt: #1f4fd8;
   --spot-crimson: #c4283a;
   --spot-x: -9999px;
   --spot-y: -9999px;
   --background: var(--paper);
   --foreground: var(--ink);
+  --surface-border: color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .dark {
-  --paper: #0a0f14;
-  --paper-2: #121920;
-  --ink: #eaf0f4;
-  --ink-soft: #a5b1bf;
-  --muted: #8794a3;
-  --accent: #3eb0b8;
-  --accent-deep: #7fd0d6;
-  --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
-  --hero-glow: rgba(62, 176, 184, 0.22);
-  --hero-shade: rgba(0, 0, 0, 0.4);
+  --paper: #070a10;
+  --paper-2: #0e131c;
+  --ink: #f8fafc;
+  --ink-soft: #c4c4cc;
+  --muted: #a1a1aa;
+  --accent: #ff2e63;
+  --accent-deep: #ff4574;
+  --accent-soft: color-mix(in srgb, var(--crimson) 18%, transparent);
+  --cobalt-soft: color-mix(in srgb, var(--cobalt) 22%, transparent);
+  --hero-glow-cobalt: rgba(29, 78, 216, 0.4);
+  --hero-glow-crimson: rgba(255, 46, 99, 0.32);
   --spot-cobalt: #4d7cff;
   --spot-crimson: #e64558;
   --background: var(--paper);
   --foreground: var(--ink);
+  --surface-border: color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
 @theme inline {
@@ -59,13 +69,13 @@ body {
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
   transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+    background-color 0.28s ease,
+    color 0.28s ease;
 }
 
 html[lang="ar"] body {
   font-family: var(--font-arabic), system-ui, sans-serif;
-  letter-spacing: 0;
+  letter-spacing: 0 !important;
   line-height: 1.7;
 }
 
@@ -75,23 +85,32 @@ html[lang="ar"] * {
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 500;
 }
 
 html[lang="ar"] .font-display,
 html[dir="rtl"] .font-display {
-  font-family: var(--font-display-ar), var(--font-arabic), serif;
-  letter-spacing: 0;
+  font-family: var(--font-display-ar), var(--font-arabic), system-ui, sans-serif;
+  letter-spacing: 0 !important;
   line-height: 1.25;
+  font-weight: 600;
 }
 
 html[lang="en"] .display-tight {
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
 }
 
-html[lang="ar"] .display-tight {
+html[lang="ar"] .display-tight,
+html[lang="ar"] .tracking-wide,
+html[lang="ar"] .tracking-wider,
+html[lang="ar"] .tracking-widest,
+html[lang="ar"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+
+html[lang="ar"] * {
   letter-spacing: 0;
-  line-height: 1.28;
 }
 
 .frame {
@@ -113,7 +132,6 @@ html[lang="ar"] .display-tight {
   }
 }
 
-/* Strict 12-column editorial grid — mirrors automatically in RTL */
 .grid-12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -139,51 +157,64 @@ html[lang="ar"] .display-tight {
     justify-content: center;
     gap: 0.75rem;
     border: 1px solid transparent;
-    padding: 0.75rem 1.5rem;
+    padding: 0.8rem 1.55rem;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 550;
     line-height: 1.25rem;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.02em;
     transition:
       background-color 0.2s ease,
       color 0.2s ease,
       border-color 0.2s ease,
-      box-shadow 0.2s ease;
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
   }
 
   html[lang="ar"] .btn {
     letter-spacing: 0;
   }
 
-  /* Primary CTAs locked to the single hero accent */
   .btn-primary {
-    background: var(--accent);
-    color: #f7fbfb;
+    background: var(--crimson);
+    color: #ffffff;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--crimson) 40%, transparent);
   }
 
   .btn-primary:hover {
-    background: var(--accent-deep);
-    color: #f7fbfb;
-  }
-
-  .dark .btn-primary {
-    color: #0a1218;
-  }
-
-  .dark .btn-primary:hover {
-    background: var(--accent-deep);
-    color: #0a1218;
+    background: var(--crimson-hot);
+    color: #ffffff;
   }
 
   .btn-secondary {
-    border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+    border-color: color-mix(in srgb, var(--ink) 22%, transparent);
     background: transparent;
     color: var(--ink);
   }
 
   .btn-secondary:hover {
-    border-color: var(--accent);
+    border-color: var(--crimson);
     color: var(--accent-deep);
+  }
+
+  .btn-ghost-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #f8fafc;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .btn-ghost-link .arrow {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-ghost-link:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  html[dir="rtl"] .btn-ghost-link:hover .arrow {
+    transform: translateX(-4px);
   }
 
   .btn-icon {
@@ -196,8 +227,33 @@ html[lang="ar"] .display-tight {
   }
 
   .btn-icon:hover {
-    border-color: var(--accent);
+    border-color: var(--crimson);
     color: var(--accent-deep);
+  }
+
+  .btn-pill {
+    border: 1px solid color-mix(in srgb, var(--crimson) 70%, transparent);
+    background: transparent;
+    color: var(--crimson);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .btn-pill:hover {
+    background: var(--crimson);
+    color: #fff;
+  }
+
+  .hero-on-dark .btn-icon {
+    border-color: color-mix(in srgb, #f8fafc 22%, transparent);
+    color: #f8fafc;
+  }
+
+  .hero-on-dark .btn-icon:hover {
+    border-color: var(--crimson);
+    color: var(--crimson-hot);
   }
 }
 
@@ -207,16 +263,12 @@ html[lang="ar"] .display-tight {
 }
 
 html[lang="ar"] .eyebrow {
-  letter-spacing: 0;
+  letter-spacing: 0 !important;
   text-transform: none;
 }
 
-html[lang="ar"] .tracking-wide {
-  letter-spacing: 0;
-}
-
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--crimson);
   outline-offset: 3px;
 }
 
@@ -243,103 +295,205 @@ html[lang="ar"] .tracking-wide {
   overflow: visible;
   clip: auto;
   padding: 0.75rem 1rem;
-  background: var(--accent);
-  color: #f7fbfb;
-}
-
-.dark .skip-link:focus {
-  color: #0a1218;
+  background: var(--crimson);
+  color: #ffffff;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--crimson) 30%, transparent);
 }
 
-.dark ::selection {
-  background: color-mix(in srgb, var(--accent) 38%, transparent);
+/* —— MIRAGE hero stage (always obsidian) —— */
+.hero-mirage {
+  background: var(--obsidian);
+  color: #f8fafc;
 }
 
-.hero-mesh {
-  background-image:
-    radial-gradient(
-      circle at 18% 28%,
-      color-mix(in srgb, var(--accent) 14%, transparent) 0,
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 82% 68%,
-      color-mix(in srgb, var(--accent-deep) 10%, transparent) 0,
-      transparent 34%
-    ),
-    repeating-linear-gradient(
-      -12deg,
-      transparent,
-      transparent 11px,
-      color-mix(in srgb, var(--ink) 3%, transparent) 11px,
-      color-mix(in srgb, var(--ink) 3%, transparent) 12px
-    );
-}
-
-.hero-drift {
-  background-image:
-    radial-gradient(
-      ellipse 42% 36% at 18% 28%,
-      color-mix(in srgb, var(--accent) 20%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 48% 40% at 82% 18%,
-      color-mix(in srgb, var(--accent-deep) 12%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 36% 30% at 62% 78%,
-      color-mix(in srgb, var(--accent) 12%, transparent),
-      transparent 70%
-    );
-  background-size: 140% 140%;
-  background-repeat: no-repeat;
-}
-
-.hero-canvas {
-  isolation: isolate;
-}
-
-/* Pull the artwork toward the viewport edge for a true bleed */
-@media (min-width: 1024px) {
-  .hero-visual-bleed {
-    margin-inline-end: calc(-1 * max(0px, (100vw - 72rem) / 2 + 1.5rem));
-  }
-}
-
-@media (min-width: 1280px) {
-  .hero-visual-bleed {
-    margin-inline-end: calc(-1 * max(0px, (100vw - 72rem) / 2 + 3rem));
-  }
-}
-
-/* Soft ambient glow behind the bleed hero artwork */
-.hero-art-glow {
+.hero-stage-glow {
   background:
     radial-gradient(
-      ellipse 55% 50% at 55% 45%,
-      var(--hero-glow),
+      ellipse 48% 42% at 68% 48%,
+      var(--hero-glow-cobalt),
       transparent 68%
     ),
     radial-gradient(
-      ellipse 40% 36% at 80% 70%,
-      color-mix(in srgb, var(--accent) 12%, transparent),
+      ellipse 36% 34% at 72% 42%,
+      var(--hero-glow-crimson),
       transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 36% at 22% 70%,
+      rgba(29, 78, 216, 0.14),
+      transparent 72%
     );
-  filter: blur(2px);
 }
 
-.dark .hero-art-glow {
-  filter: blur(4px);
+html[dir="rtl"] .hero-stage-glow {
+  background:
+    radial-gradient(
+      ellipse 48% 42% at 32% 48%,
+      var(--hero-glow-cobalt),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 36% 34% at 28% 42%,
+      var(--hero-glow-crimson),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 36% at 78% 70%,
+      rgba(29, 78, 216, 0.14),
+      transparent 72%
+    );
 }
 
-.hero-ops {
+.hero-wordmark {
+  font-size: clamp(3.25rem, 11vw, 10rem);
+  font-weight: 500;
+  line-height: 0.9;
+  color: #f8fafc;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  user-select: none;
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+html[lang="ar"] .hero-wordmark {
+  letter-spacing: 0 !important;
+  text-transform: none;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.hero-subline {
+  font-size: clamp(1.65rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #f8fafc;
+}
+
+html[lang="en"] .hero-subline {
+  letter-spacing: -0.035em;
+}
+
+html[lang="ar"] .hero-subline {
+  letter-spacing: 0 !important;
+  line-height: 1.3;
+}
+
+.scroll-progress {
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--crimson), var(--cobalt));
+}
+
+html[dir="rtl"] .scroll-progress {
+  transform-origin: right;
+}
+
+.spotlight-card {
+  position: relative;
   isolation: isolate;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--crimson) 18%, transparent),
+    transparent 55%
+  );
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marquee-x 38s linear infinite;
+}
+
+.marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 44s;
+}
+
+.marquee-rail:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html[dir="rtl"] .marquee-track {
+  animation-name: marquee-x-rtl;
+}
+
+@keyframes marquee-x-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.contact-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    color-mix(in srgb, var(--crimson) 28%, transparent) 48%,
+    color-mix(in srgb, var(--cobalt) 24%, transparent) 52%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: sheen-sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen-sweep {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  80%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.process-spine {
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--crimson), var(--cobalt));
 }
 
 /* Ambient crimson visor streak across the hero visual */
@@ -456,7 +610,6 @@ html[lang="ar"] .tracking-wide {
     opacity: 0;
     transform: translateY(18px);
   }
-
   to {
     opacity: 1;
     transform: none;
@@ -652,8 +805,10 @@ html[lang="ar"] .tools-tile__label {
   body,
   .reveal,
   .hero-drift,
-  .tools-tile {
-    animation: none;
+  .tools-tile,
+  .marquee-track,
+  .contact-sheen::after {
+    animation: none !important;
     transition: none;
   }
 }
