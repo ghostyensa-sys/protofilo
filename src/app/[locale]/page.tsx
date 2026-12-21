@@ -3,6 +3,7 @@ import { AiTools } from "@/components/AiTools";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { SiteFooter } from "@/components/SiteFooter";
+import { VolumetricSpotlight } from "@/components/VolumetricSpotlight";
 import { WorkLanes } from "@/components/WorkLanes";
 import { getLocalizedProjects } from "@/content/projects";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -21,13 +22,14 @@ export default async function HomePage({ params }: PageProps) {
   const systems = getLocalizedProjects(locale);
 
   return (
-    <main id="main">
+    <main id="main" className="overflow-x-clip">
+      <VolumetricSpotlight />
       <Hero dictionary={dictionary} />
       <About dictionary={dictionary} />
       <AiTools dictionary={dictionary} />
       <Services locale={locale} dictionary={dictionary} />
       <WorkLanes locale={locale} dictionary={dictionary} projects={systems} />
-      <SiteFooter dictionary={dictionary} />
+      <SiteFooter locale={locale} dictionary={dictionary} />
     </main>
   );
 }

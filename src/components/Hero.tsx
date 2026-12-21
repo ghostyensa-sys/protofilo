@@ -51,25 +51,25 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
 
       <HeroSequence className="frame relative z-10 grid-12 items-end gap-y-10 pt-28 pb-16 sm:pt-32 lg:items-center lg:gap-y-0 lg:pt-36 lg:pb-24">
         <div className="col-span-12 flex flex-col justify-center lg:col-span-5">
-          <HeroItem delay={0.06}>
-            <p className="eyebrow text-xs text-[var(--muted)]">
+          <HeroItem delay={0} y={18}>
+            <p className="hero-wordmark font-display display-tight max-w-[12ch] text-[clamp(2.75rem,8vw,5.25rem)] leading-[1.05] text-[var(--ink)]">
               {dictionary.hero.name}
             </p>
           </HeroItem>
 
-          <HeroItem delay={0.14} y={28}>
-            <h1 className="font-display display-tight mt-4 max-w-[18ch] text-[clamp(2.1rem,5.6vw,3.75rem)] leading-[1.12] text-[var(--ink)]">
+          <HeroItem delay={0.18} y={22}>
+            <h1 className="mt-5 max-w-[22ch] text-[clamp(1.15rem,2.4vw,1.55rem)] font-medium leading-snug text-[var(--ink-soft)]">
               {dictionary.hero.headline}
             </h1>
           </HeroItem>
 
-          <HeroItem delay={0.24}>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--ink-soft)] sm:text-lg">
+          <HeroItem delay={0.32}>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[var(--muted)] sm:text-lg">
               {dictionary.hero.lead}
             </p>
           </HeroItem>
 
-          <HeroItem delay={0.32}>
+          <HeroItem delay={0.44}>
             <div className="mt-9 flex flex-wrap gap-3">
               <motion.a
                 href="#services"
@@ -92,8 +92,8 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
             </div>
           </HeroItem>
 
-          <HeroItem delay={0.4}>
-            <p className="mt-8 max-w-sm text-sm leading-relaxed text-[var(--muted)]">
+          <HeroItem delay={0.58} y={12}>
+            <p className="mt-8 max-w-sm border-t border-[var(--ink)]/10 pt-4 text-sm leading-relaxed text-[var(--muted)]">
               {dictionary.hero.eyebrow}
             </p>
           </HeroItem>

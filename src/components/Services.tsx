@@ -155,7 +155,7 @@ function ServiceShell({
   return (
     <Reveal y={24}>
       <motion.article
-        className={`overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] transition-[border-color] duration-300 ${className}`}
+        className={`spot-card overflow-hidden rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] transition-[border-color] duration-300 ${className}`}
         whileHover={reduce ? undefined : { y: -4 }}
         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       >

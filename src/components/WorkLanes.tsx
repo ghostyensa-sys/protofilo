@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { CaseDrawer } from "@/components/CaseDrawer";
 import type { LocalizedProject } from "@/content/projects";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
@@ -11,17 +12,20 @@ function ProjectCard({
   locale,
   dictionary,
   index,
+  onOpen,
 }: {
   project: LocalizedProject;
   locale: Locale;
   dictionary: Dictionary;
   index: number;
+  onOpen: () => void;
 }) {
   return (
     <StaggerItem className="h-full" y={24}>
-      <Link
-        href={`/${locale}/work/${project.slug}`}
-        className="group flex h-full flex-col rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/60"
+      <button
+        type="button"
+        onClick={onOpen}
+        className="spot-card group flex h-full w-full flex-col rounded-2xl border border-[var(--ink)]/10 bg-[var(--paper)] p-6 text-start transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/60"
       >
         <div className="flex items-center justify-between gap-3">
           <p className="text-xs text-[var(--muted)]">{project.metrics.platform}</p>
@@ -38,7 +42,7 @@ function ProjectCard({
         <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-deep)] transition group-hover:gap-3">
           {dictionary.work.openStory} {locale === "ar" ? "←" : "→"}
         </span>
-      </Link>
+      </button>
     </StaggerItem>
   );
 }
@@ -52,6 +56,9 @@ export function WorkLanes({
   dictionary: Dictionary;
   projects: LocalizedProject[];
 }) {
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const active = projects.find((project) => project.slug === activeSlug) ?? null;
+
   return (
     <section id="work" className="scroll-mt-24 py-16 sm:py-20">
       <div className="frame">
@@ -73,10 +80,19 @@ export function WorkLanes({
               locale={locale}
               dictionary={dictionary}
               index={index}
+              onOpen={() => setActiveSlug(project.slug)}
             />
           ))}
         </Stagger>
       </div>
+
+      <CaseDrawer
+        project={active}
+        locale={locale}
+        dictionary={dictionary}
+        open={activeSlug !== null}
+        onClose={() => setActiveSlug(null)}
+      />
     </section>
   );
 }
