@@ -19,11 +19,12 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
   });
   const meshY = useTransform(scrollYProgress, [0, 1], [0, 56]);
   const glowY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  const depthY = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[min(100svh,56rem)] overflow-hidden"
+      className="hero-mirage relative min-h-[min(100svh,56rem)] overflow-hidden"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[var(--paper)]" />
@@ -49,33 +50,41 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
         />
       </div>
 
-      <HeroSequence className="frame grid items-center gap-10 pt-28 pb-16 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,1.05fr)] lg:gap-14 lg:pt-36 lg:pb-24">
-        <div className="max-w-xl">
-          <HeroItem delay={0.04}>
-            <p className="eyebrow mb-5 text-sm text-[var(--muted)]">
-              {dictionary.hero.eyebrow}
-            </p>
-          </HeroItem>
+      {/* Oversized depth typography behind the subject */}
+      <motion.div
+        aria-hidden
+        className="hero-depth-type pointer-events-none absolute inset-x-0 top-[18%] z-0 select-none sm:top-[14%] lg:top-[10%]"
+        style={reduce ? undefined : { y: depthY }}
+      >
+        <HeroItem delay={0.02} y={18}>
+          <p className="hero-depth-word font-display display-tight frame text-[clamp(4.5rem,18vw,14rem)] leading-[0.82]">
+            {dictionary.hero.name}
+          </p>
+        </HeroItem>
+      </motion.div>
 
-          <HeroItem delay={0.1} y={28}>
-            <p className="font-display display-tight text-[clamp(2.6rem,7vw,4.75rem)] leading-[0.98] text-[var(--accent-deep)]">
+      <HeroSequence className="frame relative z-10 grid-12 items-end gap-y-10 pt-28 pb-16 sm:pt-32 lg:items-center lg:gap-y-0 lg:pt-36 lg:pb-24">
+        {/* Copy + CTAs: cols 1–5 (LTR) / mirrored in RTL via logical placement */}
+        <div className="col-span-12 flex flex-col justify-center lg:col-span-5">
+          <HeroItem delay={0.08} y={28}>
+            <p className="font-display display-tight text-[clamp(2.75rem,7.5vw,5rem)] leading-[0.96] text-[var(--accent-deep)]">
               {dictionary.hero.name}
             </p>
           </HeroItem>
 
-          <HeroItem delay={0.2}>
-            <h1 className="font-display display-tight mt-5 text-[clamp(1.45rem,3.2vw,2.15rem)] leading-[1.2] text-[var(--ink)]">
+          <HeroItem delay={0.18}>
+            <h1 className="font-display display-tight mt-5 max-w-[22ch] text-[clamp(1.4rem,3vw,2.05rem)] leading-[1.22] text-[var(--ink)]">
               {dictionary.hero.headline}
             </h1>
           </HeroItem>
 
-          <HeroItem delay={0.28}>
+          <HeroItem delay={0.26}>
             <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--ink-soft)] sm:text-lg">
               {dictionary.hero.lead}
             </p>
           </HeroItem>
 
-          <HeroItem delay={0.36}>
+          <HeroItem delay={0.34}>
             <div className="mt-9 flex flex-wrap gap-3">
               <motion.a
                 href="#services"
@@ -97,9 +106,18 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
               </motion.a>
             </div>
           </HeroItem>
+
+          <HeroItem delay={0.42}>
+            <p className="mt-8 max-w-sm text-sm leading-relaxed text-[var(--muted)]">
+              {dictionary.hero.eyebrow}
+            </p>
+          </HeroItem>
         </div>
 
-        <HeroCanvas />
+        {/* Bleed visual: cols 7–12, edge-bleed on the trailing side */}
+        <div className="hero-visual-bleed col-span-12 lg:col-span-6 lg:col-start-7">
+          <HeroCanvas />
+        </div>
       </HeroSequence>
     </section>
   );
