@@ -8,9 +8,11 @@ import type { Dictionary } from "@/i18n/dictionaries";
 export function LocaleSwitcher({
   locale,
   labels,
+  onDark = false,
 }: {
   locale: Locale;
   labels: Dictionary["lang"];
+  onDark?: boolean;
 }) {
   const pathname = usePathname();
 
@@ -21,7 +23,7 @@ export function LocaleSwitcher({
   }
 
   return (
-    <div className="flex items-center gap-1 text-sm">
+    <div className="flex items-center gap-0.5 text-sm">
       {locales.map((code) => {
         const active = code === locale;
         return (
@@ -36,8 +38,12 @@ export function LocaleSwitcher({
                 : ""
             } ${
               active
-                ? "bg-[var(--accent)] text-[#f7fbfb] dark:text-[#0a1218]"
-                : "text-[var(--ink-soft)] hover:text-[var(--accent-deep)]"
+                ? onDark
+                  ? "bg-[var(--crimson)] text-white"
+                  : "bg-[var(--crimson)] text-white"
+                : onDark
+                  ? "text-[#a1a1aa] hover:text-[#f8fafc]"
+                  : "text-[var(--ink-soft)] hover:text-[var(--accent-deep)]"
             }`}
             aria-current={active ? "page" : undefined}
             onPointerDown={(event) => {

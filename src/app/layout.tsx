@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
-import { Amiri, Fraunces, IBM_Plex_Sans_Arabic, Outfit } from "next/font/google";
+import {
+  Cairo,
+  IBM_Plex_Sans_Arabic,
+  Inter,
+  Space_Grotesk,
+} from "next/font/google";
 import { ThemeBootScript } from "@/components/ThemeBootScript";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { getRequestLocale } from "@/lib/locale";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
   preload: false,
 });
 
-const body = Outfit({
+const body = Inter({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
@@ -28,10 +33,10 @@ const arabic = IBM_Plex_Sans_Arabic({
   preload: false,
 });
 
-const arabicDisplay = Amiri({
+const arabicDisplay = Cairo({
   variable: "--font-display-ar",
-  subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
+  subsets: ["arabic"],
+  // Cairo is a variable font — omit `weight` so next/font emits a single query.
   display: "swap",
   preload: false,
 });

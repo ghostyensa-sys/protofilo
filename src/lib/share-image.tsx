@@ -30,8 +30,8 @@ export async function renderShareImage(locale: Locale) {
           justifyContent: "space-between",
           alignItems: rtl ? "flex-end" : "flex-start",
           direction: rtl ? "rtl" : "ltr",
-          background: "#0c1118",
-          color: "#e8eef4",
+          background: "#05070B",
+          color: "#F8FAFC",
           padding: "72px",
           fontFamily: "Plex",
           textAlign: rtl ? "right" : "left",
@@ -41,7 +41,7 @@ export async function renderShareImage(locale: Locale) {
           style={{
             display: "flex",
             fontSize: 28,
-            color: "#7ec8cd",
+            color: "#FF2E63",
             letterSpacing: locale === "ar" ? 0 : 2,
           }}
         >
@@ -57,11 +57,11 @@ export async function renderShareImage(locale: Locale) {
               marginTop: 24,
               fontSize: 36,
               lineHeight: 1.35,
-              color: "#a8b3c2",
+              color: "#A1A1AA",
               maxWidth: 900,
             }}
           >
-            {dictionary.hero.headline}
+            {`${dictionary.hero.subline[0]} ${dictionary.hero.subline[1]}`}
           </div>
         </div>
       </div>

@@ -20,6 +20,7 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const [activePath, setActivePath] = useState<{
     path: string;
     id: NavId | null;
@@ -32,6 +33,7 @@ export function SiteHeader({
     : onHome && activePath.path === pathname
       ? activePath.id
       : null;
+  const overHero = onHome && !scrolled;
 
   useEffect(() => {
     if (!open) return;
@@ -41,6 +43,15 @@ export function SiteHeader({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > Math.min(window.innerHeight * 0.72, 640));
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!onHome) return;
@@ -78,36 +89,68 @@ export function SiteHeader({
   }));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--ink)]/10 bg-[var(--paper)]/80 backdrop-blur-xl supports-[backdrop-filter]:bg-[var(--paper)]/70">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        overHero
+          ? "hero-on-dark border-b border-transparent bg-transparent"
+          : "border-b border-[var(--ink)]/10 bg-[var(--paper)]/80 backdrop-blur-xl supports-[backdrop-filter]:bg-[var(--paper)]/70"
+      }`}
+    >
       <div className="frame flex h-14 items-center justify-between gap-3 sm:gap-4">
         <Link
           href={`/${locale}`}
-          className="font-display min-w-0 shrink truncate text-[1.05rem] text-[var(--ink)] transition hover:text-[var(--accent-deep)] sm:text-lg"
+          className={`font-display min-w-0 shrink truncate text-[1.05rem] transition sm:text-lg ${
+            overHero
+              ? "text-[#f8fafc] hover:text-[var(--crimson-hot)]"
+              : "text-[var(--ink)] hover:text-[var(--accent-deep)]"
+          }`}
         >
-          {dictionary.hero.name}
+          {dictionary.nav.brand}
         </Link>
         <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
           <nav
             aria-label={dictionary.nav.menu}
-            className="hidden items-center gap-4 text-sm md:flex lg:gap-5"
+            className="hidden items-center gap-5 text-sm md:flex lg:gap-6"
           >
             {links.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
                 aria-current={current === link.id ? "true" : undefined}
-                className={
-                  current === link.id
-                    ? "text-[var(--accent-deep)] underline decoration-[var(--accent)] decoration-2 underline-offset-[0.55rem]"
-                    : "text-[var(--ink-soft)] transition hover:text-[var(--accent-deep)]"
-                }
+                className={`group relative py-1 transition ${
+                  overHero
+                    ? current === link.id
+                      ? "text-[#f8fafc]"
+                      : "text-[#a1a1aa] hover:text-[#f8fafc]"
+                    : current === link.id
+                      ? "text-[var(--accent-deep)]"
+                      : "text-[var(--ink-soft)] hover:text-[var(--accent-deep)]"
+                }`}
               >
                 {link.label}
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[var(--crimson)] transition-transform duration-300 group-hover:scale-x-100 ${
+                    current === link.id ? "scale-x-100" : ""
+                  } ${locale === "ar" ? "origin-right" : ""}`}
+                />
               </a>
             ))}
           </nav>
-          <LocaleSwitcher locale={locale} labels={dictionary.lang} />
+          <LocaleSwitcher
+            locale={locale}
+            labels={dictionary.lang}
+            onDark={overHero}
+          />
           <ThemeToggle labels={dictionary.theme} />
+          <a
+            href={sectionHref("contact")}
+            className={`btn-pill hidden sm:inline-flex ${
+              overHero ? "border-[var(--crimson)] text-[var(--crimson-hot)]" : ""
+            }`}
+          >
+            {dictionary.nav.cta}
+          </a>
           <button
             type="button"
             className="btn btn-icon md:hidden"
@@ -142,6 +185,13 @@ export function SiteHeader({
                 {link.label}
               </a>
             ))}
+            <a
+              href={sectionHref("contact")}
+              onClick={() => setOpenPath(null)}
+              className="btn btn-primary mt-2 mb-3 w-full"
+            >
+              {dictionary.nav.cta}
+            </a>
           </div>
         </nav>
       ) : null}
