@@ -45,7 +45,8 @@ function getNarrow() {
 
 /**
  * Floating constellation of real brand icons — no heading, no explainer.
- * Structured rings around Grok Bot; dimmed at rest; vivid on hover/spotlight.
+ * Organic free-float across the open middle gap; dimmed at rest; vivid on
+ * hover / 160px spotlight. Grok Bot stays slightly featured near center.
  * Idle director wakes 2–3 non-adjacent icons for signature micro-animations.
  */
 export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
@@ -119,7 +120,7 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
     <div
       ref={stageRef}
       id="tools"
-      className="hero-constellation pointer-events-none relative h-full w-full"
+      className="hero-constellation pointer-events-none absolute inset-x-[3%] top-[4.75rem] z-[15] h-[9.5rem] sm:h-[11rem] lg:inset-x-auto lg:top-[10%] lg:bottom-[22%] lg:start-[37%] lg:end-[47%] lg:h-auto xl:start-[35%] xl:end-[46%] 2xl:start-[30%] 2xl:end-[44%]"
       aria-label="Tools"
     >
       <ul className="relative h-full w-full list-none">
@@ -133,7 +134,7 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
           const playKey =
             (hovered ? hoverTokens[tool.id] : playTokens[tool.id]) ?? 0;
           const prox = proximity[tool.id] ?? 0;
-          // Mirror within the middle zone for RTL (portrait swaps to leading).
+          // Mirror within the middle-gap stage for RTL (portrait swaps to leading).
           const x = isRtl ? 100 - slot.x : slot.x;
           const size = featured
             ? narrow
@@ -141,7 +142,7 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
               : 56
             : narrow
               ? 26
-              : 30;
+              : 32;
           const opacity = hovered
             ? 1
             : idlePlaying
