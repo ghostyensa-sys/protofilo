@@ -1,0 +1,1143 @@
+/* ——— Constellation signature micro-animations ——— */
+/* GPU: transform / opacity / stroke-dashoffset / clip-path / filter only.
+   Safe halo: keep motion inside each orb (±~4px / ≤6° / ≤1.06 scale). */
+
+.brand-anim {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+  overflow: visible;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.brand-anim__svg,
+.brand-anim__img {
+  display: block;
+  width: var(--brand-size, 28px);
+  height: var(--brand-size, 28px);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.brand-anim__safe {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--brand-size, 28px);
+  height: var(--brand-size, 28px);
+  overflow: hidden;
+  border-radius: 22%;
+}
+
+.brand-anim__sheen {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 48%,
+    transparent 62%
+  );
+  opacity: 0;
+  transform: translateX(-60%) skewX(-12deg);
+  mix-blend-mode: soft-light;
+}
+
+.brand-anim__bloom {
+  position: absolute;
+  inset: -28%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--orb-brand, #f8fafc) 42%, transparent) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  z-index: -1;
+}
+
+/* Idle bloom when director wakes an icon (not hover — hover uses --hot) */
+.constellation-orb--playing:not(.constellation-orb--hot) {
+  z-index: 3;
+  filter: grayscale(18%) brightness(1.05)
+    drop-shadow(0 0 10px color-mix(in srgb, var(--orb-brand, #f8fafc) 35%, transparent));
+  opacity: max(var(--orb-opacity, 0.34), 0.88);
+  border-color: color-mix(in srgb, var(--orb-brand, #f8fafc) 38%, transparent);
+  background: color-mix(in srgb, var(--orb-brand, #f8fafc) 8%, transparent);
+  animation-play-state: paused;
+}
+
+.constellation-orb--playing:not(.constellation-orb--hot) .brand-anim__bloom,
+.constellation-orb--hot .brand-anim__bloom {
+  animation: brand-bloom 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes brand-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  35% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* ——— Helpers ——— */
+.brand-anim[data-playing="true"] .brand-anim__sheen {
+  animation: brand-sheen 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes brand-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-70%) skewX(-12deg);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(70%) skewX(-12deg);
+  }
+}
+
+/* 1. Grok Bot — blink + glance + pulse */
+.brand-anim--grok-bot[data-playing="true"] .grok-face {
+  animation: grok-pulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--grok-bot[data-playing="true"] .grok-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: grok-glance 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--grok-bot[data-playing="true"] .grok-eye--r {
+  animation-name: grok-glance-r;
+}
+
+@keyframes grok-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.04);
+  }
+  70% {
+    transform: scale(1.015);
+  }
+}
+@keyframes grok-glance {
+  0%,
+  100% {
+    transform: translate(0, 0) scaleY(1);
+  }
+  12% {
+    transform: translate(0, 0) scaleY(0.12);
+  }
+  18% {
+    transform: translate(0, 0) scaleY(1);
+  }
+  38% {
+    transform: translate(-0.55px, 0) scaleY(1);
+  }
+  58% {
+    transform: translate(0.55px, 0) scaleY(1);
+  }
+  72% {
+    transform: translate(0, 0) scaleY(0.12);
+  }
+  80% {
+    transform: translate(0, 0) scaleY(1);
+  }
+}
+@keyframes grok-glance-r {
+  0%,
+  100% {
+    transform: translate(0, 0) scaleY(1);
+  }
+  12% {
+    transform: translate(0, 0) scaleY(0.12);
+  }
+  18% {
+    transform: translate(0, 0) scaleY(1);
+  }
+  38% {
+    transform: translate(-0.55px, 0) scaleY(1);
+  }
+  58% {
+    transform: translate(0.55px, 0) scaleY(1);
+  }
+  72% {
+    transform: translate(0, 0) scaleY(0.12);
+  }
+  80% {
+    transform: translate(0, 0) scaleY(1);
+  }
+}
+
+/* 2. Claude Code — side-step hop + eye dart */
+.brand-anim--claude-code[data-playing="true"] .cc-body {
+  animation: cc-hop 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--claude-code[data-playing="true"] .cc-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cc-eyes 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cc-hop {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  18% {
+    transform: translate(-1.6px, -1.2px);
+  }
+  36% {
+    transform: translate(1.6px, -0.4px);
+  }
+  54% {
+    transform: translate(-1.2px, -1px);
+  }
+  72% {
+    transform: translate(0.8px, 0);
+  }
+}
+@keyframes cc-eyes {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-0.7px);
+  }
+  45% {
+    transform: translateX(0.7px);
+  }
+  70% {
+    transform: translateX(-0.35px);
+  }
+}
+
+/* 3. Claude — sunburst rotate + breathe */
+.brand-anim--claude[data-playing="true"] .claude-rays {
+  transform-origin: 12px 12px;
+  animation: claude-think 1.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes claude-think {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  40% {
+    transform: rotate(14deg) scale(1.045);
+  }
+  70% {
+    transform: rotate(22deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(28deg) scale(1);
+  }
+}
+
+/* 4. Gemini — 90° rotate + sparkle */
+.brand-anim--gemini[data-playing="true"] .gemini-star {
+  transform-origin: 148px 149px;
+  animation: gemini-spin 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--gemini[data-playing="true"] .gemini-glint {
+  animation: gemini-glint 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gemini-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  70% {
+    transform: rotate(90deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(90deg) scale(1);
+  }
+}
+@keyframes gemini-glint {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 5. ChatGPT — twist + teal glow */
+.brand-anim--chatgpt[data-playing="true"] .chatgpt-knot {
+  transform-origin: 305.5px 305.5px;
+  animation: chatgpt-twist 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chatgpt-twist {
+  0% {
+    transform: rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  45% {
+    transform: rotate(18deg) scale(1.05);
+    filter: drop-shadow(0 0 6px rgba(16, 163, 127, 0.65));
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+/* 6. Codex — prompt cursor blink */
+.brand-anim--codex[data-playing="true"] .codex-cursor {
+  animation: codex-blink 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes codex-blink {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  22%,
+  40% {
+    opacity: 1;
+  }
+  44%,
+  58% {
+    opacity: 0;
+  }
+  62%,
+  80% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 7. Cursor — tilt + sheen */
+.brand-anim--cursor[data-playing="true"] .cursor-cube {
+  transform-origin: center;
+  animation: cursor-tilt 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cursor-tilt {
+  0%,
+  100% {
+    transform: rotateX(0deg) rotateY(0deg) rotate(-2deg);
+  }
+  40% {
+    transform: rotateX(8deg) rotateY(-10deg) rotate(4deg);
+  }
+  70% {
+    transform: rotateX(-4deg) rotateY(6deg) rotate(-1deg);
+  }
+}
+
+/* 8–9. Muse / Hermis — spring bob + tilt (raster) */
+.brand-anim--muse[data-playing="true"] .raster-charm {
+  animation: muse-bob 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--hermis-agent[data-playing="true"] .raster-charm {
+  animation: hermis-tilt 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes muse-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-2.4px) rotate(-3deg);
+  }
+  60% {
+    transform: translateY(1px) rotate(2.5deg);
+  }
+  82% {
+    transform: translateY(-0.6px) rotate(-1deg);
+  }
+}
+@keyframes hermis-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  28% {
+    transform: rotate(-5deg) scale(1.03);
+  }
+  62% {
+    transform: rotate(4deg) scale(1.02);
+  }
+}
+
+/* 10. WhatsApp — message arc + recoil + +1 */
+.brand-anim--whatsapp[data-playing="true"] .wa-mark {
+  animation: wa-recoil 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--whatsapp[data-playing="true"] .wa-dot {
+  animation: wa-arc 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--whatsapp[data-playing="true"] .wa-plus {
+  animation: wa-plus 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wa-arc {
+  0% {
+    opacity: 0;
+    transform: translate(-8px, 6px) scale(0.4);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-2px, -2px) scale(1);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.85);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2);
+  }
+}
+@keyframes wa-recoil {
+  0%,
+  35% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(0.94);
+  }
+  55% {
+    transform: scale(1.05);
+  }
+  70%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes wa-plus {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translate(2px, -2px) scale(0.5);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.08);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -2px) scale(0.9);
+  }
+}
+
+.wa-plus {
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  min-width: 12px;
+  height: 12px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #04140a;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 12px;
+  text-align: center;
+  opacity: 0;
+  box-shadow: 0 0 6px rgba(37, 211, 102, 0.55);
+  z-index: 2;
+}
+
+.wa-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 0 6px #25d366;
+  opacity: 0;
+  left: 50%;
+  top: 50%;
+  margin: -2.5px 0 0 -2.5px;
+  z-index: 2;
+}
+
+/* 11. Telegram — plane zip inside circle */
+.brand-anim--telegram[data-playing="true"] .tg-plane {
+  animation: tg-zip 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tg-zip {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(6px, -4px) rotate(-12deg);
+    opacity: 1;
+  }
+  38% {
+    transform: translate(18px, -10px) rotate(-18deg);
+    opacity: 0;
+  }
+  39% {
+    transform: translate(-18px, 10px) rotate(8deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translate(-6px, 3px) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* 12. Slack — radial pull-apart */
+.brand-anim--slack[data-playing="true"] .slack-seg {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slack-snap 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--slack[data-playing="true"] .slack-seg--0 {
+  --sx: -1;
+  --sy: -1;
+}
+.brand-anim--slack[data-playing="true"] .slack-seg--1 {
+  --sx: 1;
+  --sy: -1;
+}
+.brand-anim--slack[data-playing="true"] .slack-seg--2 {
+  --sx: 1;
+  --sy: 1;
+}
+.brand-anim--slack[data-playing="true"] .slack-seg--3 {
+  --sx: -1;
+  --sy: 1;
+}
+
+@keyframes slack-snap {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  35% {
+    transform: translate(calc(var(--sx, 0) * 10px), calc(var(--sy, 0) * 10px));
+  }
+  62% {
+    transform: translate(calc(var(--sx, 0) * -2px), calc(var(--sy, 0) * -2px));
+  }
+}
+
+/* 13. Microsoft Teams — figure pops + ping */
+.brand-anim--microsoft-teams[data-playing="true"] .teams-fig--a {
+  animation: teams-pop 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--microsoft-teams[data-playing="true"] .teams-fig--b {
+  animation: teams-pop 1.4s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--microsoft-teams[data-playing="true"] .teams-ping {
+  animation: teams-ping 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes teams-pop {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(1.08);
+  }
+  55% {
+    transform: scale(0.97);
+  }
+}
+@keyframes teams-ping {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  70% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* 14. Discord — blink + micro-tilt */
+.brand-anim--discord[data-playing="true"] .discord-body {
+  animation: discord-tilt 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--discord[data-playing="true"] .discord-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: discord-blink 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes discord-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes discord-blink {
+  0%,
+  28%,
+  100% {
+    transform: scaleY(1);
+  }
+  34%,
+  42% {
+    transform: scaleY(0.12);
+  }
+  48% {
+    transform: scaleY(1);
+  }
+}
+
+/* 15. GitHub — wave/tilt + rim */
+.brand-anim--github[data-playing="true"] .gh-mark {
+  animation: gh-wave 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gh-wave {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(-6deg) translateY(-1px);
+  }
+  55% {
+    transform: rotate(5deg) translateY(0.5px);
+  }
+  78% {
+    transform: rotate(-2deg) translateY(0);
+  }
+}
+
+/* 16. Vercel — lift + beam */
+.brand-anim--vercel[data-playing="true"] .vercel-tri {
+  animation: vercel-lift 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--vercel[data-playing="true"] .vercel-beam {
+  animation: vercel-beam 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vercel-lift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-2.5px);
+  }
+}
+@keyframes vercel-beam {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.vercel-beam {
+  position: absolute;
+  left: 48%;
+  top: 20%;
+  width: 2px;
+  height: 70%;
+  background: linear-gradient(
+    to top,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+  opacity: 0;
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+/* 17. Next.js — stroke redraw */
+.brand-anim--nextjs[data-playing="true"] .next-stroke {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: next-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes next-draw {
+  0% {
+    stroke-dashoffset: 48;
+    opacity: 0.35;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* 18. Railway — speed lines */
+.brand-anim--railway[data-playing="true"] .rail-lines {
+  animation: rail-zip 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rail-zip {
+  0% {
+    transform: translateX(-12px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(14px);
+    opacity: 0;
+  }
+}
+
+/* 19. Supabase — bolt flash */
+.brand-anim--supabase[data-playing="true"] .sb-bolt {
+  animation: sb-flash 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sb-flash {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: scale(1);
+  }
+  20% {
+    filter: drop-shadow(0 0 8px #3ecf8e);
+    transform: scale(1.06);
+  }
+  40% {
+    filter: drop-shadow(0 0 2px #3ecf8e);
+    transform: scale(0.98);
+  }
+  55% {
+    filter: drop-shadow(0 0 10px #3ecf8e);
+    transform: scale(1.05);
+  }
+}
+
+/* 20. Cloudflare — data pulse L→R */
+.brand-anim--cloudflare[data-playing="true"] .cf-pulse {
+  animation: cf-pulse 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cf-pulse {
+  0% {
+    transform: translateX(-40%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(40%);
+    opacity: 0;
+  }
+}
+
+.cf-pulse {
+  position: absolute;
+  inset: 18% 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(243, 128, 32, 0.85),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* 21. Docker — whale bob + containers settle */
+.brand-anim--docker[data-playing="true"] .docker-whale {
+  animation: docker-bob 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--docker[data-playing="true"] .docker-stack {
+  animation: docker-settle 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes docker-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-2px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+@keyframes docker-settle {
+  0% {
+    transform: translateY(-2px);
+    opacity: 0.7;
+  }
+  40% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* 22. Prisma — prism sheen down edge */
+.brand-anim--prisma[data-playing="true"] .prisma-sheen {
+  animation: prisma-refract 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes prisma-refract {
+  0% {
+    opacity: 0;
+    transform: translate(-30%, -40%) rotate(28deg);
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(40%, 45%) rotate(28deg);
+  }
+}
+
+.prisma-sheen {
+  position: absolute;
+  width: 40%;
+  height: 120%;
+  top: -10%;
+  left: 30%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(165, 180, 252, 0.85),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+/* 23. API / Webhooks — gear spin + signal dots (raster + overlays) */
+.brand-anim--api-webhooks[data-playing="true"] .raster-charm {
+  animation: api-spin 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--api-webhooks[data-playing="true"] .api-ping {
+  animation: api-ping 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--api-webhooks[data-playing="true"] .api-ping--b {
+  animation-delay: 0.12s;
+}
+
+@keyframes api-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(55deg);
+  }
+}
+@keyframes api-ping {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.api-ping {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.api-ping--a {
+  top: 18%;
+  right: 14%;
+  background: #38bdf8;
+  box-shadow: 0 0 6px #38bdf8;
+}
+.api-ping--b {
+  bottom: 20%;
+  left: 14%;
+  background: #f59e0b;
+  box-shadow: 0 0 6px #f59e0b;
+}
+
+/* 24. Google Apps Script — fan open/fold */
+.brand-anim--google-apps-script[data-playing="true"] .gas-fan {
+  transform-origin: center;
+  animation: gas-fan 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gas-fan {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(1.06) rotate(8deg);
+  }
+  65% {
+    transform: scale(1.02) rotate(-3deg);
+  }
+}
+
+/* 25. Figma — staggered pop assemble */
+.brand-anim--figma[data-playing="true"] .fig-part {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fig-pop 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--figma[data-playing="true"] .fig-part--0 {
+  animation-delay: 0s;
+}
+.brand-anim--figma[data-playing="true"] .fig-part--1 {
+  animation-delay: 0.07s;
+}
+.brand-anim--figma[data-playing="true"] .fig-part--2 {
+  animation-delay: 0.14s;
+}
+.brand-anim--figma[data-playing="true"] .fig-part--3 {
+  animation-delay: 0.21s;
+}
+.brand-anim--figma[data-playing="true"] .fig-part--4 {
+  animation-delay: 0.28s;
+}
+
+@keyframes fig-pop {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.35;
+  }
+  55% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 26. Canva — swirl + brush sheen */
+.brand-anim--canva[data-playing="true"] .canva-disc {
+  transform-origin: 40px 40px;
+  animation: canva-swirl 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--canva[data-playing="true"] .canva-c {
+  animation: canva-c 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes canva-swirl {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(28deg);
+  }
+}
+@keyframes canva-c {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  45% {
+    filter: brightness(1.25);
+  }
+}
+
+/* 27. Notion — page-turn tilt */
+.brand-anim--notion[data-playing="true"] .notion-cube {
+  transform-origin: center;
+  animation: notion-turn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes notion-turn {
+  0%,
+  100% {
+    transform: perspective(80px) rotateY(0deg) rotateX(0deg);
+  }
+  40% {
+    transform: perspective(80px) rotateY(-16deg) rotateX(6deg);
+  }
+  70% {
+    transform: perspective(80px) rotateY(8deg) rotateX(-2deg);
+  }
+}
+
+/* 28. Obsidian — prism glint */
+.brand-anim--obsidian[data-playing="true"] .obs-glint {
+  animation: obs-glint 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes obs-glint {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) rotate(35deg);
+  }
+  40% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(50%, 50%) rotate(35deg);
+  }
+}
+
+.obs-glint {
+  position: absolute;
+  width: 35%;
+  height: 130%;
+  top: -15%;
+  left: 35%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 181, 253, 0.9),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+/* 29. HubSpot — outer nodes pulse */
+.brand-anim--hubspot[data-playing="true"] .hs-mark {
+  animation: hs-sync 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hs-sync {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  30% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 6px rgba(255, 122, 89, 0.55));
+  }
+  55% {
+    transform: scale(0.98);
+  }
+  75% {
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 4px rgba(255, 122, 89, 0.4));
+  }
+}
+
+/* 30. Zendesk — halves slide + snap */
+.brand-anim--zendesk[data-playing="true"] .zd-half--a {
+  animation: zd-apart-a 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.brand-anim--zendesk[data-playing="true"] .zd-half--b {
+  animation: zd-apart-b 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes zd-apart-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(-1.8px, -1.2px);
+  }
+  65% {
+    transform: translate(0.4px, 0.3px);
+  }
+}
+@keyframes zd-apart-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(1.8px, 1.2px);
+  }
+  65% {
+    transform: translate(-0.4px, -0.3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-anim[data-playing="true"] *,
+  .brand-anim[data-playing="true"]::before,
+  .brand-anim[data-playing="true"]::after,
+  .constellation-orb--playing:not(.constellation-orb--hot) .brand-anim__bloom,
+  .constellation-orb--hot .brand-anim__bloom {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .constellation-orb--playing:not(.constellation-orb--hot) {
+    filter: grayscale(30%) brightness(0.95);
+  }
+}
