@@ -4,7 +4,7 @@ import { useId } from "react";
 import { AnimShell } from "./Shell";
 import type { AnimIconProps } from "./types";
 
-/** 1. Grok Bot — official SVG paths split for eyes */
+/** 1. Grok Bot — official SVG paths split for eyes (black disc + white eyes, matching PNG) */
 export function GrokBotIcon(props: AnimIconProps) {
   return (
     <AnimShell id="grok-bot" {...props}>
@@ -13,19 +13,18 @@ export function GrokBotIcon(props: AnimIconProps) {
         viewBox="0 0 24 24"
         width={props.size}
         height={props.size}
-        fill="#F5F5F5"
-        fillRule="evenodd"
         aria-hidden
       >
+        {/* Disc + eyes from official grok-bot.svg paths; colored to match HD PNG (black disc, white eyes). */}
         <path
           className="grok-disc"
+          fill="#0B0D12"
           d="M21.675 8.364C22.181 9.711 22.401 11.16 22.318 12.596C22.24 13.947 21.893 15.281 21.305 16.5C19.286 20.674 14.707 23 10.145 22.167C9.064 21.97 8.015 21.599 7.049 21.073C6.01 20.506 5.07 19.758 4.283 18.874C3.438 17.927 2.772 16.824 2.325 15.636C1.819 14.289 1.599 12.84 1.682 11.404C1.76 10.053 2.107 8.719 2.695 7.5C4.714 3.326 9.293 1 13.855 1.833C14.936 2.03 15.985 2.401 16.951 2.927C17.99 3.494 18.93 4.242 19.717 5.126C20.562 6.073 21.228 7.177 21.675 8.364Z"
         />
-        {/* Eyes as dark discs that blink/glance — cutout look via multiply on dark stage */}
-        <g className="grok-eye grok-eye--l" fill="#05070b">
+        <g className="grok-eye grok-eye--l" fill="#F8FAFC">
           <path d="M12.012 6.137L12.309 6.139L12.599 6.198L12.871 6.314L13.114 6.485L13.31 6.706L13.49 6.943L13.665 7.183L13.838 7.423L14.01 7.666L14.178 7.911L14.344 8.157L14.509 8.405L14.67 8.653L14.83 8.903L14.986 9.155L15.124 9.418L15.206 9.703L15.222 9.998L15.171 10.29L15.052 10.562L14.872 10.797L14.641 10.982L14.374 11.108L14.083 11.168L13.787 11.16L13.5 11.086L13.235 10.954L13.003 10.767L12.817 10.537L12.659 10.287L12.497 10.037L12.334 9.79L12.17 9.542L12.003 9.296L11.837 9.051L11.667 8.807L11.495 8.565L11.322 8.323L11.148 8.084L10.978 7.839L10.869 7.565L10.839 7.271L10.89 6.979L11.016 6.712L11.209 6.486L11.449 6.312L11.721 6.195Z" />
         </g>
-        <g className="grok-eye grok-eye--r" fill="#05070b">
+        <g className="grok-eye grok-eye--r" fill="#F8FAFC">
           <path d="M16.385 4.055L16.653 4.082L16.911 4.159L17.157 4.272L17.386 4.412L17.6 4.576L17.793 4.764L17.972 4.967L18.144 5.175L18.313 5.386L18.475 5.601L18.633 5.818L18.787 6.041L18.934 6.267L19.077 6.495L19.214 6.728L19.347 6.963L19.474 7.2L19.594 7.441L19.685 7.696L19.736 7.96L19.734 8.229L19.659 8.486L19.488 8.692L19.239 8.788L18.971 8.769L18.72 8.673L18.494 8.528L18.293 8.347L18.119 8.141L17.972 7.915L17.846 7.677L17.716 7.442L17.582 7.206L17.442 6.976L17.298 6.748L17.15 6.523L16.997 6.3L16.838 6.083L16.676 5.868L16.508 5.655L16.336 5.449L16.158 5.245L16.001 5.026L15.884 4.783L15.837 4.519L15.911 4.264L16.121 4.101Z" />
         </g>
       </svg>
