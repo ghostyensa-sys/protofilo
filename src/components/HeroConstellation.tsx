@@ -1,11 +1,10 @@
 "use client";
 
-import { ToolIcon } from "@/components/icons/ai/ToolIcon";
+import { BrandMark } from "@/components/icons/ai/BrandMark";
 import {
-  aiTools,
+  aiToolsById,
   constellationLayout,
   constellationLayoutMobile,
-  type AiTool,
   type ToolId,
 } from "@/content/ai-tools";
 import { useReducedMotion } from "motion/react";
@@ -19,8 +18,9 @@ import {
   type CSSProperties,
 } from "react";
 
-const PROXIMITY_PX = 130;
-const REST_OPACITY = 0.32;
+/** Tight precision spotlight — never foggy. */
+const PROXIMITY_PX = 160;
+const REST_OPACITY = 0.34;
 
 function subscribeFinePointer(onChange: () => void) {
   const media = window.matchMedia("(pointer: fine)");
@@ -33,23 +33,18 @@ function getFinePointer() {
 }
 
 function subscribeNarrow(onChange: () => void) {
-  const media = window.matchMedia("(max-width: 639px)");
+  const media = window.matchMedia("(max-width: 1023px)");
   media.addEventListener("change", onChange);
   return () => media.removeEventListener("change", onChange);
 }
 
 function getNarrow() {
-  return window.matchMedia("(max-width: 639px)").matches;
+  return window.matchMedia("(max-width: 1023px)").matches;
 }
-
-const toolsById = Object.fromEntries(aiTools.map((t) => [t.id, t])) as Record<
-  ToolId,
-  AiTool
->;
 
 /**
  * Floating constellation of real brand icons — no heading, no explainer.
- * Dimmed at rest; proximity tint + hover brand snap with name pill.
+ * Structured rings around Grok Bot; dimmed at rest; vivid on hover/spotlight.
  */
 export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
   const reduce = useReducedMotion();
@@ -109,30 +104,29 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
     <div
       ref={stageRef}
       id="tools"
-      className="hero-constellation pointer-events-none absolute inset-x-[2%] top-[4.5rem] z-[15] h-[6rem] sm:inset-x-auto sm:start-[2%] sm:top-[10%] sm:h-[22%] sm:w-[42%] lg:top-[10%] lg:h-[22%] lg:w-[42%]"
+      className="hero-constellation pointer-events-none relative h-full w-full"
       aria-label="Tools"
     >
       <ul className="relative h-full w-full list-none">
         {layout.map((slot) => {
-          const tool = toolsById[slot.id];
+          const tool = aiToolsById[slot.id];
           if (!tool) return null;
           const featured = Boolean(tool.featured);
           const hovered = hoverId === tool.id;
           const prox = proximity[tool.id] ?? 0;
-          // Mirror within the leading open-sky stage for RTL.
+          // Mirror within the middle zone for RTL (portrait swaps to leading).
           const x = isRtl ? 100 - slot.x : slot.x;
-          // ~28–34px glyphs; Grok Bot slightly larger (~42–46px).
           const size = featured
             ? narrow
-              ? 42
-              : 46
+              ? 46
+              : 56
             : narrow
-              ? 28
-              : 32;
+              ? 26
+              : 30;
           const opacity = hovered
             ? 1
-            : REST_OPACITY + prox * (0.72 - REST_OPACITY);
-          const tint = hovered ? 1 : prox * 0.55;
+            : REST_OPACITY + prox * (0.92 - REST_OPACITY);
+          const tint = hovered ? 1 : prox * 0.85;
 
           return (
             <li
@@ -153,8 +147,8 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
                 className={`constellation-orb pointer-events-auto ${
                   featured ? "constellation-orb--featured" : ""
                 } ${hovered ? "constellation-orb--hot" : ""} ${
-                  reduce ? "" : "constellation-orb--float"
-                }`}
+                  prox > 0.35 && !hovered ? "constellation-orb--lit" : ""
+                } ${reduce ? "" : "constellation-orb--float"}`}
                 style={
                   {
                     "--orb-brand": tool.brand,
@@ -169,11 +163,15 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
                 aria-label={tool.name}
                 onPointerEnter={() => setHoverId(tool.id)}
                 onPointerLeave={() =>
-                  setHoverId((current) => (current === tool.id ? null : current))
+                  setHoverId((current) =>
+                    current === tool.id ? null : current,
+                  )
                 }
                 onFocus={() => setHoverId(tool.id)}
                 onBlur={() =>
-                  setHoverId((current) => (current === tool.id ? null : current))
+                  setHoverId((current) =>
+                    current === tool.id ? null : current,
+                  )
                 }
               >
                 {hovered ? (
@@ -189,11 +187,10 @@ export function HeroConstellation({ isRtl }: { isRtl: boolean }) {
                   <span className="constellation-halo" aria-hidden />
                 ) : null}
                 <span className="constellation-orb__glyph">
-                  <ToolIcon
+                  <BrandMark
                     id={tool.id}
                     size={size}
-                    paintId={`const-${tool.id}`}
-                    mode={hovered || tint > 0.35 ? "brand" : "mono"}
+                    priority={featured}
                   />
                 </span>
               </button>
