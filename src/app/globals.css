@@ -624,27 +624,31 @@ html[dir="rtl"] .marquee-track {
 }
 
 /* ——— Hero brand constellation ——— */
+.hero-zone-middle {
+  /* Keep icons inside the open middle column; never over leading copy. */
+  isolation: isolate;
+}
+
 .constellation-orb {
   position: relative;
   display: grid;
   place-items: center;
-  border: 1px solid color-mix(in srgb, #f8fafc 5%, transparent);
+  border: 1px solid color-mix(in srgb, #f8fafc 4%, transparent);
   border-radius: 32%;
   background: transparent;
   color: color-mix(in srgb, #f8fafc 72%, transparent);
-  opacity: var(--orb-opacity, 0.32);
+  opacity: var(--orb-opacity, 0.34);
   cursor: default;
   transform: scale(1);
   transition:
-    opacity 0.18s ease,
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.18s ease,
-    border-color 0.18s ease,
-    box-shadow 0.22s ease,
-    background-color 0.18s ease,
-    filter 0.18s ease;
-  filter: saturate(calc(0.15 + var(--orb-tint, 0) * 0.85))
-    brightness(calc(0.85 + var(--orb-tint, 0) * 0.2));
+    opacity 0.2s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    box-shadow 0.24s ease,
+    background-color 0.2s ease,
+    filter 0.22s ease;
+  /* Rest: subtle desaturated blend into MIRAGE atmosphere */
+  filter: grayscale(100%) brightness(0.75);
 }
 
 .constellation-orb__glyph {
@@ -653,14 +657,28 @@ html[dir="rtl"] .marquee-track {
   line-height: 0;
 }
 
+.constellation-orb__glyph img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
 .constellation-orb--float {
   animation: constellation-float var(--orb-duration, 6.5s) ease-in-out
     var(--orb-delay, 0s) infinite;
 }
 
 .constellation-orb--featured {
-  border-color: color-mix(in srgb, var(--orb-brand, #f8fafc) 22%, transparent);
-  background: color-mix(in srgb, var(--orb-brand, #f8fafc) 6%, transparent);
+  border-color: color-mix(in srgb, var(--orb-brand, #f8fafc) 28%, transparent);
+  background: color-mix(in srgb, var(--orb-brand, #f8fafc) 8%, transparent);
+  /* Keep the centerpiece readable at rest on the dark stage */
+  filter: grayscale(55%) brightness(0.92);
+  opacity: max(var(--orb-opacity, 0.34), 0.72);
 }
 
 .constellation-halo {
@@ -677,15 +695,23 @@ html[dir="rtl"] .marquee-track {
   z-index: -1;
 }
 
+/* Tight mouse spotlight — partial vivid reveal without fog */
+.constellation-orb--lit {
+  filter: grayscale(calc((1 - var(--orb-tint, 0)) * 100%))
+    brightness(calc(0.75 + var(--orb-tint, 0) * 0.25));
+  transform: scale(calc(1 + var(--orb-tint, 0) * 0.06));
+}
+
 .constellation-orb--hot {
   z-index: 5;
   opacity: 1 !important;
   color: var(--orb-brand, #f8fafc);
-  transform: scale(1.18);
+  transform: scale(1.16);
   border-color: color-mix(in srgb, var(--orb-brand, #f8fafc) 55%, transparent);
   background: color-mix(in srgb, var(--orb-brand, #f8fafc) 10%, transparent);
   box-shadow: 0 0 18px color-mix(in srgb, var(--orb-brand, #f8fafc) 40%, transparent);
-  filter: none;
+  /* Hover: full vivid original HD brand colors */
+  filter: grayscale(0%) brightness(1);
   animation-play-state: paused;
 }
 
@@ -722,10 +748,10 @@ html[dir="rtl"] .marquee-track {
 @keyframes constellation-float {
   0%,
   100% {
-    translate: 0 -6px;
+    translate: 0 -4px;
   }
   50% {
-    translate: 0 6px;
+    translate: 0 4px;
   }
 }
 
