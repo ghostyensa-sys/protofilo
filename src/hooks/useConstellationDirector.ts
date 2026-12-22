@@ -3,9 +3,9 @@
 import type { ConstellationSlot, ToolId } from "@/content/ai-tools";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-const CYCLE_MS_MIN = 2800;
-const CYCLE_MS_MAX = 3600;
-const PLAY_MS = 1600;
+const CYCLE_MS_MIN = 5200;
+const CYCLE_MS_MAX = 7200;
+const PLAY_MS = 3400;
 const ADJACENCY_PCT = 18;
 const EMPTY_IDS = new Set<ToolId>();
 
@@ -47,8 +47,8 @@ function pickNonAdjacent(
 }
 
 /**
- * Lightweight idle director — wakes 2–3 non-adjacent icons every ~2.8–3.6s
- * for one clean signature cycle, then settles.
+ * Lightweight idle director — wakes 2–3 non-adjacent icons every ~5.2–7.2s
+ * for one unhurried signature cycle (~3.4s), then settles.
  */
 export function useConstellationDirector({
   layout,

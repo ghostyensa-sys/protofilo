@@ -32,7 +32,7 @@ export function GrokBotIcon(props: AnimIconProps) {
   );
 }
 
-/** 2. Claude Code — crab body + eye holes */
+/** 2. Claude Code — crab mascot + eye dart + mini laptop on hover */
 export function ClaudeCodeIcon(props: AnimIconProps) {
   return (
     <AnimShell id="claude-code" {...props}>
@@ -42,21 +42,83 @@ export function ClaudeCodeIcon(props: AnimIconProps) {
         width={props.size}
         height={props.size}
         aria-hidden
+        overflow="visible"
       >
         <g className="cc-body">
           <path
             fill="#E8855E"
             d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Z"
           />
-          <rect className="cc-eye" x="6" y="7.5" width="1.5" height="3" fill="#1a0f0a" rx="0.2" />
           <rect
-            className="cc-eye"
+            className="cc-eye cc-eye--l"
+            x="6"
+            y="7.5"
+            width="1.5"
+            height="3"
+            fill="#1a0f0a"
+            rx="0.2"
+          />
+          <rect
+            className="cc-eye cc-eye--r"
             x="16.5"
             y="7.5"
             width="1.5"
             height="3"
             fill="#1a0f0a"
             rx="0.2"
+          />
+        </g>
+        {/* Miniature laptop that rises in front while hovered */}
+        <g className="cc-laptop">
+          <rect
+            className="cc-laptop-lid"
+            x="7"
+            y="11.1"
+            width="10"
+            height="6.4"
+            rx="0.7"
+            fill="#2a1f1a"
+          />
+          <rect
+            className="cc-laptop-screen"
+            x="7.7"
+            y="11.7"
+            width="8.6"
+            height="4.8"
+            rx="0.35"
+            fill="#7dd3fc"
+          />
+          <rect
+            className="cc-type cc-type--a"
+            x="9.1"
+            y="14.5"
+            width="1.15"
+            height="1.3"
+            rx="0.2"
+            fill="#0c4a6e"
+          />
+          <rect
+            className="cc-type cc-type--b"
+            x="11.15"
+            y="13.7"
+            width="1.15"
+            height="2.1"
+            rx="0.2"
+            fill="#0c4a6e"
+          />
+          <rect
+            className="cc-type cc-type--c"
+            x="13.2"
+            y="14.15"
+            width="1.15"
+            height="1.65"
+            rx="0.2"
+            fill="#0c4a6e"
+          />
+          <path
+            className="cc-laptop-base"
+            d="M6.2 17.7h11.6l0.9 1.25H5.3z"
+            fill="#1a0f0a"
           />
         </g>
       </svg>
@@ -85,12 +147,12 @@ export function ClaudeIcon(props: AnimIconProps) {
   );
 }
 
-/** 4. Gemini — gradient star (simplified authentic silhouette + rotate) */
+/** 4. Gemini — gradient star (always visible; rotate / flip in place) */
 export function GeminiIcon(props: AnimIconProps) {
   const uid = useId().replace(/:/g, "");
   return (
     <AnimShell id="gemini" {...props}>
-      <span className="brand-anim__safe">
+      <span className="brand-anim__safe" style={{ overflow: "visible" }}>
         <svg
           className="brand-anim__svg gemini-star"
           viewBox="0 0 296 298"
@@ -98,6 +160,8 @@ export function GeminiIcon(props: AnimIconProps) {
           height={props.size}
           fill="none"
           aria-hidden
+          overflow="visible"
+          style={{ opacity: 1 }}
         >
           <defs>
             <linearGradient id={`${uid}-g`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -129,7 +193,7 @@ export function GeminiIcon(props: AnimIconProps) {
   );
 }
 
-/** 5. ChatGPT — hexagonal knot */
+/** 5. ChatGPT — hexagonal knot (anchored center; calm spin on hover) */
 export function ChatGptIcon(props: AnimIconProps) {
   return (
     <AnimShell id="chatgpt" {...props}>
@@ -140,6 +204,8 @@ export function ChatGptIcon(props: AnimIconProps) {
         height={props.size}
         fill="none"
         aria-hidden
+        overflow="visible"
+        style={{ transformOrigin: "center center" }}
       >
         <path
           fillRule="evenodd"
